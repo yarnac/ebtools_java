@@ -28,7 +28,7 @@ public class DictionarySearchStrategyFactory
 			@Override public String getLabel() {return "*x";}			
 			@Override public String getKey(Vokabel obj) { return getKey(obj.getWort());}
 			@Override public List<String> getKeys(Vokabel obj) { return getAllKeySubstrrings(obj,"END ", 3);}
-			@Override public String getKey(String str) { return "END " + getFirst3Chars(reverse(str));}
+			@Override public String getKey(String str) { return "END " + reverse(str,3);}
 			@Override public boolean elementsAreEqual(Vokabel element1, Vokabel element2) {return element1.isSameVokabel(element2);}
 			@Override public boolean matches(Vokabel obj, String str) {return reverse(obj.getUnifiedWort()).startsWith(reverse(StringUnifier.getUnifiedString(str)));}});
 		
@@ -54,24 +54,29 @@ public class DictionarySearchStrategyFactory
 
 		return res;
 	}
-	
-	public static IDictionarySearchStrategy<Vokabel> createDirectorySearcher(String aktModus) {
-		return createDirectorySearcher()
-				.stream()
-				.filter(x->x.getLabel().equals(aktModus))
-				.findAny().get();
-	}
-	
+
 	private static String getFirst3Chars(String str)
 	{
 		return str.length()< 3 ? str : str.substring(0, 3);
 	}
-	
+
 	private static String reverse(String getUnifiedWort) {
+		StringBuffer strb = new StringBuffer();
+		for (int i=getUnifiedWort.length()-1;i>=0;i--) {
+			strb.append(getUnifiedWort.charAt(i));
+		}
+		return strb.toString();
+	}
+	
+	private static String reverse(String getUnifiedWort,int len) {
 
 		StringBuffer strb = new StringBuffer();
-		for (int i=getUnifiedWort.length()-1;i>=0;i--)
+		for (int i=getUnifiedWort.length()-1;i>=0;i--) {
 			strb.append(getUnifiedWort.charAt(i));
+			if (strb.length()>=len) {
+				break;
+			}
+		}
 		return strb.toString();	
 	}
 }
