@@ -1,5 +1,7 @@
 package com.eb.apps.ebvlc.app;
 
+import com.eb.model.vlc.infrastructure.VLCStatus;
+import com.eb.model.vlc.infrastructure.VlcVideoManager;
 import com.eb.swingbase.gui.IC;
 import com.eb.swingbase.gui.ICF;
 import com.eb.swingbase.gui.JListUtils;
@@ -10,7 +12,7 @@ import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.base.io.FileUtil;
 import com.eb.base.GlobaleEinstellungen;
-import com.eb.apps.ebmusic.tobj.MusicPlayer;
+import com.eb.model.ebmusic.tobj.MusicPlayer;
 import lombok.Getter;
 
 import javax.swing.*;

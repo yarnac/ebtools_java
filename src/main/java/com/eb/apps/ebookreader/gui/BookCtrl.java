@@ -1,9 +1,9 @@
 package com.eb.apps.ebookreader.gui;
 
-import com.eb.apps.ebookreader.gobj.BookReader;
-import com.eb.apps.ebookreader.gobj.EbBook;
-import com.eb.apps.ebookreader.gobj.LandmarkBookConfig;
-import com.eb.apps.ebookreader.gobj.LandmarkBookItem;
+import com.eb.model.ebooks.domain.BookReader;
+import com.eb.model.ebooks.domain.EbBook;
+import com.eb.model.ebooks.domain.LandmarkBookConfig;
+import com.eb.model.ebooks.domain.LandmarkBookItem;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 

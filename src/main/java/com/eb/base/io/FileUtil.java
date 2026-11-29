@@ -4,7 +4,7 @@ package com.eb.base.io;
 import com.eb.base.Logger;
 import com.eb.base.extensions.FileExtensions;
 import com.eb.swingcommon.JavaFxAwtBridge;
-import com.eb.doubletten.Doublette;
+import com.eb.apps.doubletten.Doublette;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

@@ -1,8 +1,8 @@
 package com.eb.apps.ebmusic.gui;
 
-import com.eb.apps.ebmusic.tobj.MusicTreeNode;
-import com.eb.apps.ebmusic.gobj.EbMusicLib;
-import com.eb.apps.ebmusic.gobj.MusicFolder;
+import com.eb.model.ebmusic.tobj.MusicTreeNode;
+import com.eb.model.ebmusic.domain.EbMusicLib;
+import com.eb.model.ebmusic.domain.MusicFolder;
 import com.eb.swingbase.gui.ICF;
 
 import javax.swing.*;

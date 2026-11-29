@@ -17,12 +17,12 @@ import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.io.FileUtil;
 
-import com.eb.apps.ebmusic.tobj.EbLog;
+import com.eb.model.ebmusic.tobj.EbLog;
 import com.eb.apps.ebmusic.gui.EbMusicPlayerView;
-import com.eb.apps.ebmusic.tobj.MusicTreeNode;
-import com.eb.apps.ebmusic.gobj.EbMusicLib;
-import com.eb.apps.ebmusic.gobj.MusicFolder;
-import com.eb.apps.ebmusic.tobj.MusicPlayer;
+import com.eb.model.ebmusic.tobj.MusicTreeNode;
+import com.eb.model.ebmusic.domain.EbMusicLib;
+import com.eb.model.ebmusic.domain.MusicFolder;
+import com.eb.model.ebmusic.tobj.MusicPlayer;
 
 public class EbMusicPlayerViewController {
 	

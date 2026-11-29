@@ -10,9 +10,9 @@ import com.eb.swingbase.gui.IC;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.base.io.FileUtil;
-import com.eb.apps.ebookreader.gobj.BookReader;
-import com.eb.apps.ebookreader.gobj.BookSession;
-import com.eb.apps.ebookreader.tobj.EbStringUtil;
+import com.eb.model.ebooks.domain.BookReader;
+import com.eb.model.ebooks.domain.BookSession;
+import com.eb.model.ebooks.tobj.EbStringUtil;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,7 +1,7 @@
 package com.eb.apps.ebchat_utils.edcontext;
 
 import com.eb.apps.ebchat_client.domain.context.domain.ContextWithFiles;
-import com.eb.apps.ebmusic.gobj.MusicFolder;
+import com.eb.model.ebmusic.domain.MusicFolder;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -32,9 +32,9 @@ import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 
 import com.eb.model.woerterbuch.domain.Vokabel;
-import com.eb.model.woerterbuch.formatter.FlatListFormatter;
-import com.eb.model.woerterbuch.formatter.IVokabelListFormatter;
-import com.eb.model.woerterbuch.formatter.ItemWithListAdapter;
+import com.eb.model.woerterbuch.tobj.formatter.FlatListFormatter;
+import com.eb.model.woerterbuch.tobj.formatter.IVokabelListFormatter;
+import com.eb.model.woerterbuch.tobj.formatter.ItemWithListAdapter;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.base.system.TextChangedHandlerUtil;
 

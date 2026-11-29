@@ -3,10 +3,10 @@ package com.eb.apps.ebookreader.gui;
 import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 import com.eb.swingbase.gui.GuiUtil;
 import com.eb.apps.ebookreader.app.EBReaderViewController;
-import com.eb.apps.ebookreader.tobj.IConsumePoint;
-import com.eb.apps.ebookreader.tobj.IShowUebersetzung;
-import com.eb.apps.ebookreader.tobj.StringConsumer;
-import com.eb.apps.ebookreader.tobj.StringUtil;
+import com.eb.model.ebooks.tobj.IConsumePoint;
+import com.eb.model.ebooks.tobj.IShowUebersetzung;
+import com.eb.model.ebooks.tobj.StringConsumer;
+import com.eb.model.ebooks.tobj.StringUtil;
 
 import javax.swing.*;
 import java.awt.*;

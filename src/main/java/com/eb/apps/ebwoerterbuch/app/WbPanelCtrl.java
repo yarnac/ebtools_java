@@ -6,7 +6,7 @@ import com.eb.model.woerterbuch.domain.*;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;
-import com.eb.apps.ebookreader.tobj.StringUtil;
+import com.eb.model.ebooks.tobj.StringUtil;
 import com.eb.swingcommon.ClipboardAdapter;
 import com.eb.swingbase.gui.KeyEventListenerBuilder;
 import com.eb.base.system.WordStack;

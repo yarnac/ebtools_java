@@ -5,11 +5,10 @@ import com.eb.swingbase.gui.IC;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.io.FileUtil;
 import com.eb.base.GlobaleEinstellungen;
-import com.eb.apps.ebtools.tvplayer.domain.TvItem;
-import com.eb.apps.ebtools.tvplayer.domain.TvKategorisierung;
-import com.eb.apps.ebtools.tvplayer.infrastructure.TvItemReader;
-import com.eb.apps.ebtools.tvplayer.infrastructure.TvKategorizer;
-import com.eb.apps.ebtools.tvplayer.view.TvPlayerView;
+import com.eb.model.vlctv.domain.TvItem;
+import com.eb.model.vlctv.domain.TvKategorisierung;
+import com.eb.model.vlctv.infrastructure.TvItemReader;
+import com.eb.model.vlctv.infrastructure.TvKategorizer;
 import lombok.Getter;
 
 import javax.swing.*;
