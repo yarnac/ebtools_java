@@ -1,7 +1,7 @@
 package com.eb.apps.ebookreader.tobj;
 
 
-import com.eb.domain.woerterbuch.Vokabel;
+import com.eb.model.woerterbuch.domain.Vokabel;
 
 import java.util.List;
 

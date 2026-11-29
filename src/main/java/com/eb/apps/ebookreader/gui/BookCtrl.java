@@ -5,7 +5,7 @@ import com.eb.apps.ebookreader.gobj.EbBook;
 import com.eb.apps.ebookreader.gobj.LandmarkBookConfig;
 import com.eb.apps.ebookreader.gobj.LandmarkBookItem;
 import com.eb.base.inifile.api.IniFile;
-import com.eb.domain.woerterbuch.WoerterbuchSession;
+import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 
 import java.io.IOException;
 import java.util.ArrayList;

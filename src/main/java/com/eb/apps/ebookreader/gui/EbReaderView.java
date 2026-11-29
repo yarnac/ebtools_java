@@ -1,6 +1,6 @@
 package com.eb.apps.ebookreader.gui;
 
-import com.eb.domain.woerterbuch.WoerterbuchSession;
+import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 import com.eb.swingbase.gui.GuiUtil;
 import com.eb.apps.ebookreader.app.EBReaderViewController;
 import com.eb.apps.ebookreader.tobj.IConsumePoint;

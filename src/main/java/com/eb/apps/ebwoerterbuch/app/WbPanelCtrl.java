@@ -1,8 +1,8 @@
 package com.eb.apps.ebwoerterbuch.app;
 
 
-import com.eb.domain.tobj.searcher.SearcherPair;
-import com.eb.domain.woerterbuch.*;
+import com.eb.model.woerterbuch.tobj.searcher.SearcherPair;
+import com.eb.model.woerterbuch.domain.*;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;

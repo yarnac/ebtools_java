@@ -31,10 +31,10 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 
-import com.eb.domain.woerterbuch.Vokabel;
-import com.eb.domain.woerterbuch.formatter.FlatListFormatter;
-import com.eb.domain.woerterbuch.formatter.IVokabelListFormatter;
-import com.eb.domain.woerterbuch.formatter.ItemWithListAdapter;
+import com.eb.model.woerterbuch.domain.Vokabel;
+import com.eb.model.woerterbuch.formatter.FlatListFormatter;
+import com.eb.model.woerterbuch.formatter.IVokabelListFormatter;
+import com.eb.model.woerterbuch.formatter.ItemWithListAdapter;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.base.system.TextChangedHandlerUtil;
 

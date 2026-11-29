@@ -1,7 +1,7 @@
 package com.eb.apps.ebookreader.tobj;
 
 
-import com.eb.domain.woerterbuch.WoerterbuchSession;
+import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 
 @FunctionalInterface
 public interface IShowUebersetzung {

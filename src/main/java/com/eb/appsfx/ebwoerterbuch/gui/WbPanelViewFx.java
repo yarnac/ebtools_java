@@ -1,6 +1,6 @@
 package com.eb.appsfx.ebwoerterbuch.gui;
 
-import com.eb.domain.tobj.nodes.WbTreeNode;
+import com.eb.model.woerterbuch.tobj.nodes.WbTreeNode;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;

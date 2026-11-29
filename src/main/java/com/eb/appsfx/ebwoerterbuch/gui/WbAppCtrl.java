@@ -1,11 +1,11 @@
 package com.eb.appsfx.ebwoerterbuch.gui;
 
-import com.eb.domain.woerterbuch.Vokabel;
-import com.eb.domain.woerterbuch.WbDirection;
-import com.eb.domain.woerterbuch.WbManager;
-import com.eb.domain.tobj.VokabelNode;
-import com.eb.domain.tobj.nodes.WbTreeNode;
-import com.eb.domain.tobj.searcher.SearcherPair;
+import com.eb.model.woerterbuch.domain.Vokabel;
+import com.eb.model.woerterbuch.domain.WbDirection;
+import com.eb.model.woerterbuch.domain.WbManager;
+import com.eb.model.woerterbuch.tobj.VokabelNode;
+import com.eb.model.woerterbuch.tobj.nodes.WbTreeNode;
+import com.eb.model.woerterbuch.tobj.searcher.SearcherPair;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.fxbase.gui.*;

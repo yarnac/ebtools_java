@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 
 import com.eb.base.io.FileUtil;
-import com.eb.domain.woerterbuch.WoerterbuchSession;
+import com.eb.model.woerterbuch.domain.WoerterbuchSession;
 
 
 public class EbBook {

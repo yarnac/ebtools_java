@@ -1,8 +1,8 @@
 package com.eb.appsfx.ebwoerterbuch.gui;
 
-import com.eb.domain.woerterbuch.Vokabel;
-import com.eb.domain.tobj.VokabelNode;
-import com.eb.domain.tobj.nodes.WbTreeNode;
+import com.eb.model.woerterbuch.domain.Vokabel;
+import com.eb.model.woerterbuch.tobj.VokabelNode;
+import com.eb.model.woerterbuch.tobj.nodes.WbTreeNode;
 import javafx.scene.control.Label;
 import javafx.scene.control.TreeCell;
 

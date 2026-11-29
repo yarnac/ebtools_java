@@ -1,6 +1,6 @@
 package com.eb.apps.ebwoerterbuch.gui;
 
-import com.eb.domain.woerterbuch.WbEinstellungen;
+import com.eb.model.woerterbuch.domain.WbEinstellungen;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
