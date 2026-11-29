@@ -1,5 +1,8 @@
 package com.eb.apps.ebtools.app;
 
+import com.eb.appsfx.ebwoerterbuch.app.WbAppFX;
+import com.eb.appsfx.ebwoerterbuch.app.WbAppFxStarter;
+import com.eb.appsfx.ebwoerterbuch.gui.WbAppCtrl;
 import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebtools.tobj.DownloadsManager;
 import com.eb.apps.ebtools.tobj.EbToolsManager;
@@ -10,6 +13,9 @@ import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;
 import com.eb.apps.ebtools.gui.EbToolsView;
 import com.eb.apps.ebtools.tvplayer.api.TvPlayerCtrl;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.stage.Stage;
 
 import javax.swing.*;
 import java.awt.*;
@@ -88,45 +94,16 @@ public class EbToolsViewController {
 		decorator.toolBars().addContainer("main", view.getToolBar());
 		decorator.toolBars().addTopMostButton(view);
 
-		// Clean up downloads
-		decorator.toolBars().addToolbarButton("Clean up downloads", IC.CONTRAST_ADJUST,
-				x -> new DownloadsManager(manager.getIniFile()).cleanUpDownloads());
-
-		// Open Ini File
-		decorator.toolBars().addToolbarButton("OpenIniFile", IC.EDITDOC,
-				x -> manager.iniFileBearbeiten());
-
-		// Open Java
-		decorator.toolBars().addToolbarButton("Open Java", IC.BOX_FLOW,
-				x -> manager.openJava());
-
-		// Merge Santander CSVs
-		decorator.toolBars().addToolbarButton("Kombiniere Santander Csvs", IC.COINS,
-				x -> manager.mergeSantanderFiles());
-
-		// Awake Sound (Toggle)
-		decorator.toolBars().addToggleButton("Awake Sound", IC.CLOCK_PLAY, IC.CLOCK_STOP,
-				x -> manager.holdSoundAwake());
-
-		// Dictionary
-		decorator.toolBars().addToolbarButton("Wörterbuch", IC.BOOKS_RED,
-				x -> openOsCmdFile("Woerterbuch"));
-
-		// eBook Reader
-		decorator.toolBars().addToolbarButton("eBook Reader", IC.BookOpen,
-				x -> openOsCmdFile("EbReader"));
-
-		// Musicplayer (Single button)
-		decorator.toolBars().addToggleButton("Musicplayer", IC.PLAY, IC.MusicLibraryPlay,
-				x -> manager.holdSoundAwake());
-
-		// Doubletten Finder
-		decorator.toolBars().addToolbarButton("Doubletten", IC.ObjectMirrorHorizontal,
-				x -> openOsCmdFile("EbDoubleFinder"));
-
-		// Crypt
-		decorator.toolBars().addToolbarButton("Crypt", IC.HELP_BLUE,
-				x -> openOsCmdFile("Crypt"));
+		decorator.toolBars().addToolbarButton("Clean up downloads", IC.CONTRAST_ADJUST, x -> new DownloadsManager(manager.getIniFile()).cleanUpDownloads());
+		decorator.toolBars().addToolbarButton("OpenIniFile", IC.EDITDOC, x -> manager.iniFileBearbeiten());
+		decorator.toolBars().addToolbarButton("Open Java", IC.BOX_FLOW, x -> manager.openJava());
+		decorator.toolBars().addToolbarButton("Kombiniere Santander Csvs", IC.COINS, x -> manager.mergeSantanderFiles());
+		decorator.toolBars().addToggleButton("Awake Sound", IC.CLOCK_PLAY, IC.CLOCK_STOP, x -> manager.holdSoundAwake());
+		decorator.toolBars().addToolbarButton("Wörterbuch", IC.BOOKS_RED, x -> openOsCmdFile("Woerterbuch"));
+		decorator.toolBars().addToolbarButton("eBook Reader", IC.BookOpen, x -> openOsCmdFile("EbReader"));
+		decorator.toolBars().addToggleButton("Musicplayer", IC.PLAY, IC.MusicLibraryPlay, x -> manager.holdSoundAwake());
+		decorator.toolBars().addToolbarButton("Doubletten", IC.ObjectMirrorHorizontal, x -> openOsCmdFile("EbDoubleFinder"));
+		decorator.toolBars().addToolbarButton("Crypt", IC.HELP_BLUE, x -> openOsCmdFile("Crypt"));
 	}
 
 	private void openOsCmdFile(String ebDoubleFinder) {
