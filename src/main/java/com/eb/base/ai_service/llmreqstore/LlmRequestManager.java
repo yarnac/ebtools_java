@@ -2,12 +2,10 @@ package com.eb.base.ai_service.llmreqstore;
 
 import com.eb.apps.ebchat_client.domain.chat.AiChatMessage;
 import com.eb.apps.ebchat_client.domain.chat.AiEinstellungen;
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
-import com.eb.base.ai_service.llm_client.api.LlmMessage;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.crypt.Crypt;
 import com.eb.base.extensions.FileExtensions;
-import com.eb.base.extensions.StringExtensions;
 import com.eb.base.io.FileUtil;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;
@@ -17,9 +15,6 @@ import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.*;
 
 public class LlmRequestManager {

@@ -1,16 +1,16 @@
 package com.eb.apps.ebchat_client.app;
 
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebchat_client.domain.context.gui.ContextEditorPanel;
 import com.eb.apps.ebchat_client.domain.context.gui.ContextEditorPanelCtrl;
 import com.eb.base.extensions.StringExtensions;
-import com.eb.baseswing.gui.EbSplitPanel;
-import com.eb.baseswing.gui.FontUtil;
-import com.eb.baseswing.gui.IC;
-import com.eb.baseswing.gui.ICF;
-import com.eb.baseswing.gui.adapter.JTextPaneAdapter;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.persist.IComponentPersister;
+import com.eb.swingbase.gui.EbSplitPanel;
+import com.eb.swingbase.gui.FontUtil;
+import com.eb.swingbase.gui.IC;
+import com.eb.swingbase.gui.ICF;
+import com.eb.swingbase.gui.adapter.JTextPaneAdapter;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.persist.IComponentPersister;
 import com.eb.base.inifile.api.IniFile;
 import lombok.Getter;
 

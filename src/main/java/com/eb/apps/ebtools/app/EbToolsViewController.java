@@ -1,12 +1,12 @@
 package com.eb.apps.ebtools.app;
 
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebtools.tobj.DownloadsManager;
 import com.eb.apps.ebtools.tobj.EbToolsManager;
 import com.eb.apps.ebtools.tobj.Util;
 import com.eb.base.EbAppContext;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.IC;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;
 import com.eb.apps.ebtools.gui.EbToolsView;
 import com.eb.apps.ebtools.tvplayer.api.TvPlayerCtrl;

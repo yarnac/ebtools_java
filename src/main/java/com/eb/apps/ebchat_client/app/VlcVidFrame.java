@@ -1,6 +1,6 @@
 package com.eb.apps.ebchat_client.app;
 
-import com.eb.baseswing.gui.EbSplitPanel;
+import com.eb.swingbase.gui.EbSplitPanel;
 import lombok.Getter;
 
 import javax.swing.*;

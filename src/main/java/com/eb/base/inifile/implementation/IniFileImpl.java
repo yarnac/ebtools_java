@@ -25,7 +25,22 @@ class IniFileImpl implements IniFile {
 		file.Read();
 		return file.getSectionValues(sectionName);
 	}
-	
+
+
+	@Override
+	public Double getSectionDouble(String section, String name, Double def) {
+		String sectionValue = getSectionValue(section, name, def == null ? null : def.toString());
+		if (sectionValue==null)
+			return null;
+		return Double.parseDouble(sectionValue);
+	}
+
+	@Override
+	public void setSectionValue(String section, String name, Double value) {
+		setSectionValue(section, name, "" + value);
+	}
+
+
 	IniFileImpl(String string) {
 		fileName = string;
 	}

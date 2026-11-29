@@ -1,6 +1,6 @@
 package com.eb.apps.ebwoerterbuch.app;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.IC;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.IC;
 import com.eb.apps.ebwoerterbuch.gui.WbPanelView;
 
 import java.awt.BorderLayout;

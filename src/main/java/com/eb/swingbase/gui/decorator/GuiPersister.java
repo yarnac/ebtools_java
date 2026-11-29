@@ -1,0 +1,58 @@
+package com.eb.swingbase.gui.decorator;
+
+import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import javax.swing.JFrame;
+
+import com.eb.base.inifile.api.IniFile;
+
+public class GuiPersister {
+
+	public static void registerAndLoadStatus(JFrame frame, IniFile inifile, String sectionName) {
+				
+		loadStatus(frame, inifile, sectionName);					
+		registerWindowEvents(frame, inifile, sectionName);
+		
+	}
+	
+	private static void saveStatus(JFrame frame, IniFile inifile, String sectionName) {
+		
+		Point location = frame.getLocation();
+		inifile.setSectionValue(sectionName, "PosX", "" + (int) location.getX());
+		inifile.setSectionValue(sectionName, "PosY", "" + (int) location.getY());
+		
+		Dimension size = frame.getSize();
+		inifile.setSectionValue(sectionName, "SizeX", "" + (int) size.getWidth());
+		inifile.setSectionValue(sectionName, "SizeY", "" + (int) size.getHeight());				
+		inifile.Write();
+	}
+	
+	private static void loadStatus(JFrame frame, IniFile inifile, String sectionName) {
+		
+		Point location = frame.getLocation();				
+		int x = inifile.getSectionValueAsInteger(sectionName, "PosX", (int) location.getX());
+		int y = inifile.getSectionValueAsInteger(sectionName, "PosY", (int) location.getY());
+		
+		Dimension size = frame.getSize();
+		int width = inifile.getSectionValueAsInteger(sectionName, "SizeX", (int) + size.getWidth());
+		int height = inifile.getSectionValueAsInteger(sectionName, "SizeY", (int) + size.getHeight());
+		
+		frame.setLocation(x, y);
+		frame.setSize(width, height);
+	}
+	
+	private static void registerWindowEvents(JFrame frame, IniFile inifile, String sectionName) {
+		frame.addWindowListener(new WindowAdapter() {
+
+			@Override
+			public void windowClosing(WindowEvent e) {
+				saveStatus(frame, inifile, sectionName);
+			}
+		});
+	}
+	
+	
+
+}

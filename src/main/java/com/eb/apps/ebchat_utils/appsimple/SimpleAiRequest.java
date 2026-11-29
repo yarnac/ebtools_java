@@ -3,7 +3,7 @@ package com.eb.apps.ebchat_utils.appsimple;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.api.LlmRequestService;
 import com.eb.base.ai_service.llm_client.api.LlmResponse;
-import com.eb.baseswing.gui.PitMessageBox;
+import com.eb.swingbase.gui.PitMessageBox;
 
 import java.awt.*;
 

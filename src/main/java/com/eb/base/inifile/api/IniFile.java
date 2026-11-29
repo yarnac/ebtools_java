@@ -26,6 +26,10 @@ public interface IniFile {
 
     List<String> getSectionValues(String string, boolean createSection);
 
+    Double getSectionDouble(String section, String name, Double def);
+
+    void setSectionValue(String section, String name, Double value);
+
     void setSectionValues(String string, List<String> list);
 
     void setSectionValue(String sectionName, String topic, String defaultValue);

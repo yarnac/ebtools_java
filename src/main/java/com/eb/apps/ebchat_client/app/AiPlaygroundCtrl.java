@@ -1,17 +1,17 @@
 package com.eb.apps.ebchat_client.app;
 
 import com.eb.apps.ebchat_client.domain.edrequest.EdRequestCtrl;
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebchat_client.domain.context.app.ContextEditDlg;
 import com.eb.base.ai_service.llm_client.api.*;
 import com.eb.base.ai_service.llm_client.infrastructure.contentmapping.JsonFileAppendUtil;
 import com.eb.base.ai_service.llmreqstore.LlmRequestManager;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.IC;
-import com.eb.baseswing.gui.ICF;
-import com.eb.baseswing.gui.decorator.GuiDecoratorToolBars;
-import com.eb.baseswing.gui.persist.ComponentPersisterFactory;
-import com.eb.baseswing.gui.persist.IComponentPersister;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.IC;
+import com.eb.swingbase.gui.ICF;
+import com.eb.swingbase.gui.decorator.GuiDecoratorToolBars;
+import com.eb.swingbase.gui.persist.ComponentPersisterFactory;
+import com.eb.swingbase.gui.persist.IComponentPersister;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.apps.ebchat_client.domain.chat.AiChatManager;

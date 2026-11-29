@@ -1,6 +1,6 @@
 package com.eb.apps.ebchat_client.app;
 
-import com.eb.baseswing.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 

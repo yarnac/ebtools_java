@@ -3,9 +3,9 @@ package com.eb.base.io;
 
 import com.eb.base.Logger;
 import com.eb.base.extensions.FileExtensions;
+import com.eb.swingcommon.JavaFxAwtBridge;
 import com.eb.doubletten.Doublette;
 
-import java.awt.Desktop;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -16,8 +16,6 @@ import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -131,7 +129,7 @@ public class FileUtil {
 		WriteText(encoding, fileName, strb.toString());
 	}
 
-	public static void open(String fname) {
+	public static void opens(String fname) {
 		String address = getRealFileName(fname);
 		try {
 			// Try different approaches to open the file
@@ -152,14 +150,8 @@ public class FileUtil {
 		}
 	}
 	
-	public static void opens(String fname) {
-		String address = getRealFileName(fname);
-		try {
-			Desktop.getDesktop().open(new File(address)); 			
-		}
-		catch (IOException e) {
-			out.println(e.getLocalizedMessage());
-		}		
+	public static void open(String fname) {
+		JavaFxAwtBridge.open(getRealFileName(fname));
 	}
 	
 	public static void start(String address) {
@@ -177,16 +169,7 @@ public class FileUtil {
     }
 	
 	public static void showWebseite(String address) {
-		try {
-			Desktop.getDesktop().browse(new URI(address.replace(" ", "+"))); 			
-		}
-		catch (IOException e) {
-			out.println(e.getLocalizedMessage());
-		} 
-		catch (URISyntaxException e) {
-			
-			out.println(e.getLocalizedMessage());
-		}
+		JavaFxAwtBridge.showWebseite(address);
 	}
 	
 	

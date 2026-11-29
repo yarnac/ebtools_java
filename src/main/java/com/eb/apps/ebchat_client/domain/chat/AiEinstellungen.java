@@ -1,5 +1,6 @@
 package com.eb.apps.ebchat_client.domain.chat;
 
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.base.extensions.FileExtensions;
 import com.eb.base.io.FileUtil;
 

@@ -1,7 +1,7 @@
 package com.eb.apps.ebwoerterbuch.tobj;
 
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.IC;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.IC;
 import com.eb.apps.ebwoerterbuch.gui.WordListDlg;
 
 import java.util.List;

@@ -1,15 +1,15 @@
 package com.eb.apps.ebvlc.app;
 
-import com.eb.baseswing.gui.IC;
-import com.eb.baseswing.gui.ICF;
-import com.eb.baseswing.gui.JListUtils;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.persist.ComponentPersisterFactory;
-import com.eb.baseswing.gui.persist.IComponentPersister;
+import com.eb.swingbase.gui.IC;
+import com.eb.swingbase.gui.ICF;
+import com.eb.swingbase.gui.JListUtils;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.persist.ComponentPersisterFactory;
+import com.eb.swingbase.gui.persist.IComponentPersister;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.base.io.FileUtil;
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebmusic.tobj.MusicPlayer;
 import lombok.Getter;
 

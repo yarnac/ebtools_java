@@ -1,6 +1,6 @@
 package com.eb.base.ai_service.llm_client.infrastructure;
 
-import com.eb.apps.ebchat_client.domain.chat.GlobaleEinstellungen;
+import com.eb.base.GlobaleEinstellungen;
 import com.eb.base.ai_service.AiServiceConfig;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.infrastructure.anthropic.AnthropicClient;

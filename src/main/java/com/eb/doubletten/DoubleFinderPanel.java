@@ -14,7 +14,7 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.border.LineBorder;
 
-import com.eb.baseswing.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
 
 public class DoubleFinderPanel extends JPanel {
 	/**

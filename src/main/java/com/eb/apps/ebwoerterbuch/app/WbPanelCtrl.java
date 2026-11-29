@@ -2,12 +2,12 @@ package com.eb.apps.ebwoerterbuch.app;
 
 import com.eb.apps.ebwoerterbuch.gobj.*;
 import com.eb.apps.ebwoerterbuch.tobj.searcher.SearcherPair;
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.baseswing.gui.IC;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;
 import com.eb.apps.ebookreader.tobj.StringUtil;
-import com.eb.base.system.ClipboardAdapter;
-import com.eb.base.system.KeyEventListenerBuilder;
+import com.eb.swingcommon.ClipboardAdapter;
+import com.eb.swingbase.gui.KeyEventListenerBuilder;
 import com.eb.base.system.WordStack;
 import com.eb.apps.ebwoerterbuch.gui.WbGoogleEinstDlg;
 import com.eb.apps.ebwoerterbuch.gui.WbPanelView;

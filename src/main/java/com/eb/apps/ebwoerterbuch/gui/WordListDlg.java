@@ -15,8 +15,8 @@ import javax.swing.JToolBar;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 
-import com.eb.baseswing.gui.decorator.GuiDecorator;
-import com.eb.base.system.ClipboardAdapter;
+import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingcommon.ClipboardAdapter;
 import com.eb.apps.ebwoerterbuch.tobj.WordListDlgCtrl;
 
 public class WordListDlg extends JFrame {

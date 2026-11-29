@@ -1,6 +1,6 @@
 package com.eb.apps.ebtools.gui;
 
-import com.eb.baseswing.gui.EbSplitPanel;
+import com.eb.swingbase.gui.EbSplitPanel;
 
 import javax.swing.*;
 import java.awt.*;
