@@ -2,7 +2,7 @@ package com.eb.base.ai_service.llm_client.infrastructure;
 
 import com.eb.base.ai_service.AiServiceConfig;
 import com.eb.base.extensions.FileExtensions;
-import com.eb.apps.ebchat_client.domain.chat.AiEinstellungen;
+import com.eb.model.aichat.domain.chat.AiEinstellungen;
 
 import java.io.IOException;
 import java.util.ArrayList;

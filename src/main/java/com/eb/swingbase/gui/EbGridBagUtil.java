@@ -1,6 +1,6 @@
 package com.eb.swingbase.gui;
 
-import com.eb.apps.ebchat_client.domain.context.gui.ContextEditDetailsPanel;
+import com.eb.apps.ebchat_client.gui.edcontext.gui.ContextEditDetailsPanel;
 import lombok.Setter;
 
 import javax.swing.*;

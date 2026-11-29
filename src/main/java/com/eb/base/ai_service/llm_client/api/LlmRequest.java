@@ -1,6 +1,5 @@
 package com.eb.base.ai_service.llm_client.api;
 
-import com.eb.apps.ebchat_client.app.AiPlaygroundCtrl;
 import com.eb.base.extensions.StringExtensions;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;

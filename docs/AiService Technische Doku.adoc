@@ -101,7 +101,7 @@ Ruft die einzige Instanz ab. Wird beim ersten Zugriff initialisiert.
 | Frei definierbarer Datenplatzhalter.
 |===
 
-== 4. Package `com.eb.base.ai_service.ai_chat`
+== 4. Package `com.eb.base.ai_service.simple_services`
 
 Diese Klassen sind einfache Demo- bzw. Testdienste, die einen `main`-Methode enthalten.
 
@@ -875,7 +875,7 @@ Enthält die Struktur der OpenAI Responses-API:
 
 | `reasoning`
 | `Reasoning`
-| `context`, `effort`, `mode`, `summary`
+| `edcontext`, `effort`, `mode`, `summary`
 
 | `billing`
 | `Billing`
@@ -888,7 +888,7 @@ Enthält die Struktur der OpenAI Responses-API:
 
 * **Content**: `type`, `annotations`, `logprobs`, `text`
 
-* **Reasoning**: `context`, `effort`, `mode`, `summary`
+* **Reasoning**: `edcontext`, `effort`, `mode`, `summary`
 
 * **Usage**: `input_tokens`, `output_tokens`, `total_tokens`, `input_tokens_details`, `output_tokens_details`
 

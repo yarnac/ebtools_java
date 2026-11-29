@@ -1,7 +1,7 @@
 package com.eb.base.ai_service.llmreqstore;
 
-import com.eb.apps.ebchat_client.domain.chat.AiChatMessage;
-import com.eb.apps.ebchat_client.domain.chat.AiEinstellungen;
+import com.eb.model.aichat.domain.chat.AiChatMessage;
+import com.eb.model.aichat.domain.chat.AiEinstellungen;
 import com.eb.base.GlobaleEinstellungen;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.crypt.Crypt;

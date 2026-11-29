@@ -536,7 +536,7 @@ Der Konstruktor registriert eine Save-Action am Baum, die in dieser Klasse selbs
 
 Das Detailpanel zeigt Felder für Name, Knoten, Prompt und Ausgabe an. Der Konstruktor steuert über `ignoreLabels`, ob Feldbeschriftungen ausgelassen werden, und über `ignoreOutput`, ob die Ausgabezeile ausgelassen wird.
 
-`transferModelToView(context)` setzt die Felder aus dem Kontext. Ist `context` `null`, wird stattdessen ein neues, leeres `ContextWithFiles` als aktiver Kontext verwendet.
+`transferModelToView(context)` setzt die Felder aus dem Kontext. Ist `edcontext` `null`, wird stattdessen ein neues, leeres `ContextWithFiles` als aktiver Kontext verwendet.
 
 `transferViewToModel(context)` überträgt Name, Knoten und Prompt in das angegebene Modell. Das Ausgabefeld wird dabei nicht in `ContextWithFiles` übertragen.
 

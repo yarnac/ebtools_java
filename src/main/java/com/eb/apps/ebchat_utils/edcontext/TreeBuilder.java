@@ -1,8 +1,8 @@
 package com.eb.apps.ebchat_utils.edcontext;
 
-import com.eb.apps.ebchat_client.domain.context.domain.ContextWithFiles;
-import com.eb.apps.ebchat_client.domain.chat.AiChatManager;
-import com.eb.apps.ebchat_client.domain.context.domain.ContextManager;
+import com.eb.model.aichat.domain.context.ContextWithFiles;
+import com.eb.model.aichat.domain.chat.AiChatManager;
+import com.eb.model.aichat.domain.context.ContextManager;
 
 import java.util.HashMap;
 import java.util.List;

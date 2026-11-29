@@ -53,7 +53,7 @@ Die Dokumentation beschreibt das Verhalten, das aus dem vorliegenden Code ersich
 |`llmreqstore`
 |Verwaltet das lokale, verschlüsselte Speichern und Laden von Anfragen.
 
-|`ai_chat`
+|`simple_services`
 |Enthält einfache Anwendungsbeispiele für Bildanalyse, Übersetzung und Wörterbuchabfragen.
 |===
 

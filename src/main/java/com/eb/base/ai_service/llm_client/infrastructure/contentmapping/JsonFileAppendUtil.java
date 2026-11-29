@@ -1,6 +1,6 @@
 package com.eb.base.ai_service.llm_client.infrastructure.contentmapping;
 
-import com.eb.apps.ebchat_client.components.JsonFileContentProvider;
+import com.eb.base.ai_service.codegen.JsonFileContentProvider;
 import com.eb.base.extensions.FileExtensions;
 import com.eb.base.extensions.StringExtensions;
 
