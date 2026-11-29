@@ -31,12 +31,12 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.TreeNode;
 
+import com.eb.domain.woerterbuch.Vokabel;
+import com.eb.domain.woerterbuch.formatter.FlatListFormatter;
+import com.eb.domain.woerterbuch.formatter.IVokabelListFormatter;
+import com.eb.domain.woerterbuch.formatter.ItemWithListAdapter;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.base.system.TextChangedHandlerUtil;
-import com.eb.apps.ebwoerterbuch.gobj.Vokabel;
-import com.eb.apps.ebwoerterbuch.gobj.formatter.FlatListFormatter;
-import com.eb.apps.ebwoerterbuch.gobj.formatter.IVokabelListFormatter;
-import com.eb.apps.ebwoerterbuch.gobj.formatter.ItemWithListAdapter;
 
 
 @SuppressWarnings("nls")
@@ -65,8 +65,7 @@ public class WbPanelView extends JPanel {
 
 
 	/**
-	 * Create the panel.
-	 * @param menuBar2 
+	 * Create the panel.*
 	 */
 	public WbPanelView(JMenuBar newMenuBar) {		
 		initializePanal();

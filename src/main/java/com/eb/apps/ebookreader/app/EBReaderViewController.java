@@ -4,6 +4,8 @@ import com.eb.apps.ebookreader.gui.BookCtrl;
 import com.eb.apps.ebookreader.gui.EbReaderView;
 import com.eb.apps.ebookreader.gui.TooltipFrame;
 import com.eb.base.EbAppContext;
+import com.eb.domain.woerterbuch.Vokabel;
+import com.eb.domain.woerterbuch.WbManager;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.swingbase.gui.IC;
 import com.eb.base.inifile.api.IniFile;
@@ -12,8 +14,6 @@ import com.eb.base.io.FileUtil;
 import com.eb.apps.ebookreader.gobj.BookReader;
 import com.eb.apps.ebookreader.gobj.BookSession;
 import com.eb.apps.ebookreader.tobj.EbStringUtil;
-import com.eb.apps.ebwoerterbuch.gobj.Vokabel;
-import com.eb.apps.ebwoerterbuch.gobj.WoerterbuchManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -161,7 +161,7 @@ public class EBReaderViewController  {
 	Map<String, BookSession> sessionsDict = new ConcurrentHashMap<>();
 	public void loadLastBook()
 	{		
-		WoerterbuchManager.setWoerterbuchPfad(EbAppContext.getJavaDataFilename("Woerterbuch/"));
+		// WbManager.setWoerterbuchPfad(EbAppContext.getJavaDataFilename("Woerterbuch/"));
 		sessionName = iniFile.getSectionValue("Einstellungen","LastBook",iniFile.getSectionValues("Books").get(0));
 		bookSession = sessionsDict.computeIfAbsent(sessionName, x-> BookReader.readBookSession(x));
 		

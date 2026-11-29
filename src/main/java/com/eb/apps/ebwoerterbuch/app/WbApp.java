@@ -1,7 +1,7 @@
 package com.eb.apps.ebwoerterbuch.app;
 
-import com.eb.apps.ebwoerterbuch.gobj.WbManager;
 import com.eb.apps.ebwoerterbuch.gui.WbPanelView;
+import com.eb.domain.woerterbuch.WbManager;
 
 import javax.swing.*;
 import java.awt.*;

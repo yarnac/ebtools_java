@@ -1,12 +1,12 @@
 package com.eb.apps.ebookreader.gui;
 
+import com.eb.domain.woerterbuch.WoerterbuchSession;
 import com.eb.swingbase.gui.GuiUtil;
 import com.eb.apps.ebookreader.app.EBReaderViewController;
 import com.eb.apps.ebookreader.tobj.IConsumePoint;
 import com.eb.apps.ebookreader.tobj.IShowUebersetzung;
 import com.eb.apps.ebookreader.tobj.StringConsumer;
 import com.eb.apps.ebookreader.tobj.StringUtil;
-import com.eb.apps.ebwoerterbuch.gobj.WoerterbuchSession;
 
 import javax.swing.*;
 import java.awt.*;
