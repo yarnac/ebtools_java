@@ -123,6 +123,9 @@ public class Vokabel {
 	}
 
 	public WbDirection getDirection() {
+		if (direction == null) {
+			return WbDirection.A_Nach_B;
+		}
 		return direction;
 	}
 
@@ -173,4 +176,7 @@ public class Vokabel {
 	}
 
 
+	public String getBedeutungenString() {
+		return String.join(", ", getBedeutungen());
+	}
 }
