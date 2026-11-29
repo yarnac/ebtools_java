@@ -1,8 +1,13 @@
 package com.eb.model.aichat.domain.chat;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
 public class AiModelKostenInfo {
     private String model;
     private double inputPer1MTokens;
@@ -19,18 +24,6 @@ public class AiModelKostenInfo {
         this.outputPer1MTokens = outPrice;
         this.tokenCount = count;
     }
-
-    public String getModel() { return model; }
-    public void setModel(String model) { this.model = model; }
-
-    public double getInputPer1MTokens() { return inputPer1MTokens; }
-    public void setInputPer1MTokens(double inputPer1MTokens) { this.inputPer1MTokens = inputPer1MTokens; }
-
-    public double getOutputPer1MTokens() { return outputPer1MTokens; }
-    public void setOutputPer1MTokens(double outputPer1MTokens) { this.outputPer1MTokens = outputPer1MTokens; }
-
-    public double getTokenCount() { return tokenCount; }
-    public void setTokenCount(double tokenCount) { this.tokenCount = tokenCount; }
 
     public static double getPreis(String model, int input, int output) {
         return Kosten.getPreisEuroMwst(model, input, output);

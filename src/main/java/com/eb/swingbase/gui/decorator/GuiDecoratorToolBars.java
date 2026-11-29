@@ -236,8 +236,22 @@ public class GuiDecoratorToolBars {
         currentContainer.add(comboBox);
 
         comboBox.addActionListener(x -> {
-            SwingUtilities.invokeLater(()->consumer.accept((T)comboBox.getSelectedItem()));
+            SwingUtilities.invokeLater(() -> {
+                Object selectedItem = comboBox.getSelectedItem();
+                if (selectedItem != null) {
+                    try {
+                        @SuppressWarnings("unchecked")
+                        T castedItem = (T) selectedItem;
+                        consumer.accept(castedItem);
+                    } catch (ClassCastException e) {
+                        System.err.println("Warning: Cannot cast selected item to expected type. " +
+                                "Expected: " + comboBox.getModel().getClass().getSimpleName() +
+                                ", Got: " + selectedItem.getClass().getSimpleName());
+                    }
+                }
+            });
         });
+
 
 
 
@@ -267,7 +281,24 @@ public class GuiDecoratorToolBars {
         DefaultComboBoxModel<T> model = new DefaultComboBoxModel<>(elements);
         comboBox.setModel(model);
         currentContainer.add(comboBox);
-        comboBox.addActionListener(x -> consumer.accept((T)comboBox.getSelectedItem()));
+
+        comboBox.addActionListener(x -> {
+            SwingUtilities.invokeLater(() -> {
+                Object selectedItem = comboBox.getSelectedItem();
+                if (selectedItem != null) {
+                    try {
+                        @SuppressWarnings("unchecked")
+                        T castedItem = (T) selectedItem;
+                        consumer.accept(castedItem);
+                    } catch (ClassCastException e) {
+                        System.err.println("Warning: Cannot cast selected item to expected type. " +
+                                "Expected: " + comboBox.getModel().getClass().getSimpleName() +
+                                ", Got: " + selectedItem.getClass().getSimpleName());
+                    }
+                }
+            });
+        });
+
         comboBox.setVisible(true);
 
         checkAndInvalidateContainerIfNecessary();

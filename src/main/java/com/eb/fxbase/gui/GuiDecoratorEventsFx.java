@@ -5,7 +5,7 @@ import javafx.scene.control.TextInputControl;
 
 public class GuiDecoratorEventsFx {
 
-    public GuiDecoratorEventsFx addChangedAction(ComboBox cb, Runnable action) {
+    public  <T> GuiDecoratorEventsFx addChangedAction(ComboBox<T> cb, Runnable action) {
         cb.valueProperty().addListener((observable, oldValue, newValue) -> action.run());
         return this;
     }

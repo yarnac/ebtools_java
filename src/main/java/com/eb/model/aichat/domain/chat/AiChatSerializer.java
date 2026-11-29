@@ -21,19 +21,4 @@ public class AiChatSerializer
             throw new RuntimeException(e);
         }
     }
-
-    public static List<AiChatMessage> deserializeAiChatMessages(String json)
-    {
-        ObjectMapper mapper = new ObjectMapper();
-
-        try
-        {
-            List<AiChatMessage> aiChatMessages = mapper.readValue(json, new TypeReference<List<AiChatMessage>>() {});
-            return aiChatMessages;
-        }
-        catch (Exception e)
-        {
-            return new ArrayList<>();
-        }
-    }
 }

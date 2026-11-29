@@ -5,11 +5,14 @@ import com.eb.base.ai_service.llm_client.api.Parameter;
 import com.eb.base.ai_service.llm_client.infrastructure.ILlmClient;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.api.LlmResponse;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.ai_service.llm_client.infrastructure.TokenLogger;
 import com.eb.base.ai_service.llm_client.infrastructure.contentmapping.LlmRequestJsonMapper;
 import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.json.JsonReadFeature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -73,11 +76,9 @@ public class AnthropicClient implements ILlmClient {
             throw new RuntimeException("Error response from Ollama: " + respBody);
         }
 
-        ObjectMapper mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                .configure(JsonParser.Feature.ALLOW_UNQUOTED_CONTROL_CHARS, true);
 
-        mapper.enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
+
+        ObjectMapper mapper = JsonUtil.getObjectMapper();
 
         AnthropicResponse anthropicAiResponse =
                 mapper.readValue(respBody, AnthropicResponse.class);

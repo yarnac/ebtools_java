@@ -15,7 +15,6 @@ import java.util.List;
 
 public class GuiDecorator {
 	private final IniFile iniFile;
-	@Setter
     private JFrame frame;
 	private final GuiDecoratorMenuBars menuBars;
 	private final GuiDecoratorToolBars toolBars;

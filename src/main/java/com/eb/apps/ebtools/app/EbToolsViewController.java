@@ -1,8 +1,5 @@
 package com.eb.apps.ebtools.app;
 
-import com.eb.appsfx.ebwoerterbuch.app.WbAppFX;
-import com.eb.appsfx.ebwoerterbuch.app.WbAppFxStarter;
-import com.eb.appsfx.ebwoerterbuch.gui.WbAppCtrl;
 import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebtools.tobj.DownloadsManager;
 import com.eb.apps.ebtools.tobj.EbToolsManager;
@@ -13,9 +10,6 @@ import com.eb.swingbase.gui.IC;
 import com.eb.base.io.FileUtil;
 import com.eb.apps.ebtools.gui.EbToolsView;
 import com.eb.apps.ebtools.tvplayer.api.TvPlayerCtrl;
-import javafx.application.Application;
-import javafx.application.Platform;
-import javafx.stage.Stage;
 
 import javax.swing.*;
 import java.awt.*;
