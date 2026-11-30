@@ -13,7 +13,9 @@ public class AiPlaygroundViewFx  extends BorderPane {
     Stage stage;
     @Getter
     private final ToolBar toolbarMain   = new ToolBar();
+    @Getter
     private final SplitPane splitPane;
+    @Getter
     private SplitPane splitPaneInOut;
 
 

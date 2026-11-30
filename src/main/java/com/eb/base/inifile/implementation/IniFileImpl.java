@@ -36,6 +36,34 @@ class IniFileImpl implements IniFile {
 	}
 
 	@Override
+	public List<Double> getSectionDoubleList(String section, String name, Double def) {
+		String sectionValue = getSectionValue(section, name, def == null ? null : def.toString());
+
+		String[] split = sectionValue.split(";");
+		List<Double> list = new ArrayList<>();
+		for (int i = 0; i < split.length; i++){
+			String part = split[i];
+			if (part.length()>0)
+				list.add(Double.parseDouble(part));
+		}
+		if (list.isEmpty())
+			list.add(def);
+
+		return list;
+	}
+
+	@Override
+	public void setSectionValue(String section, String name, double[] value) {
+		StringBuilder builder = new StringBuilder();
+		for (Double val : value) {
+			if (builder.length()>0)
+				builder.append(";");
+			builder.append(val);
+		}
+		setSectionValue(section, name, builder.toString());
+	}
+
+	@Override
 	public void setSectionValue(String section, String name, Double value) {
 		setSectionValue(section, name, "" + value);
 	}

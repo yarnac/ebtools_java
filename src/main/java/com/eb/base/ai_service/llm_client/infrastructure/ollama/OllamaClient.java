@@ -127,6 +127,10 @@ public class OllamaClient implements ILlmClient {
                 }
                 System.out.println("%s isAvailable: ".formatted(host) + isAvailable3);
             });
+
+            if (HOST != null)
+                return HOST;
+
         }
 
         for(int i=100; i<255;i++)

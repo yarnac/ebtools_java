@@ -10,7 +10,7 @@ public class AiChatCtrl {
     public AiChatCtrl(AiChatUi aiChatUi) {
 
         viewSight = aiChatUi;
-        RequestService service = new RequestService() {
+        RequestService service = new RequestServiceImpl() {
         };
 
         AiRequestController ctrl = new AiRequestController(service, response -> handleAnswer(response));
@@ -59,7 +59,7 @@ public class AiChatCtrl {
             String systemMsg = getInputSystemText();
             String userMsg = getInputUserText();
             // Using a default model - in a real implementation this could be configurable
-            String model = "gpt-3.5-turbo";
+            String model = "qwen2.5:3b";
 
             aiRequestController.processAiRequest(systemMsg, userMsg, model);
         }

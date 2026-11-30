@@ -28,6 +28,12 @@ public interface IniFile {
 
     Double getSectionDouble(String section, String name, Double def);
 
+    List<Double> getSectionDoubleList(String section, String name, Double def);
+
+    void setSectionValue(String section, String name, double[] def);
+
+
+
     void setSectionValue(String section, String name, Double value);
 
     void setSectionValues(String string, List<String> list);

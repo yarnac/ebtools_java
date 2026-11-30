@@ -65,15 +65,24 @@ public class GuiPersister {
 
     public void registerControl(String mainSplit, SplitPane splitPane) {
 
-        double dividerPosition = iniFile.getSectionDouble(sectionName, mainSplit + "_DividerPosition", -1.0);
-        if (dividerPosition >= 0 && !splitPane.getDividers().isEmpty()) {
-            splitPane.setDividerPosition(0, dividerPosition);
+        List<Double> list = iniFile.getSectionDoubleList(sectionName, mainSplit + "_DividerPosition", -1.0);
+        if (!list.isEmpty()){
+            double[] dividers = new double[list.size()];
+            for (int i = 0; i < splitPane.getDividers().size(); i++) {
+                if (list.size() > i) {
+                    dividers[i] = list.get(i);
+                }
+            }
+            splitPane.setDividerPositions(dividers);
         }
+
+
 
         closeActions.add(() -> {
             if (!splitPane.getDividers().isEmpty()) {
-                double saveDividerPosition = splitPane.getDividerPositions()[0];
-                iniFile.setSectionValue(sectionName, mainSplit + "_DividerPosition", String.valueOf(saveDividerPosition));
+
+                double[] saveDividerPosition = splitPane.getDividerPositions();
+                iniFile.setSectionValue(sectionName, mainSplit + "_DividerPosition", saveDividerPosition);
             }
         });
     }

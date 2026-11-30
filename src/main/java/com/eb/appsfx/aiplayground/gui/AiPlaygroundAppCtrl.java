@@ -30,6 +30,8 @@ public class AiPlaygroundAppCtrl {
 
         GuiPersister guiPersister = new GuiPersister(myIniFile, "GuiEinstellungen", stage);
         guiPersister.registerStage("Stage", this.stage, 520,450);
+        guiPersister.registerControl("SplitMain", getView().getSplitPane());
+        guiPersister.registerControl("SplitIO", getView().getSplitPaneInOut());
 
         BorderPane root = new BorderPane(getView());
         stage.setScene(new Scene(root, 520, 450));
