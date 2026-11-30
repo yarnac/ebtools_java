@@ -1,8 +1,8 @@
-package com.eb.appsfx.aiplayground.gui;
+package com.eb.appsfx.aiplayground.infrastructure;
 
 import java.util.function.Consumer;
 
-interface RequestService {
+public interface RequestService {
     default void sendRequest(AiRequest request, Consumer<AiRequestResponse> requestResponseConsumer)
     {
         if (requestResponseConsumer!=null)

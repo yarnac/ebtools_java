@@ -1,7 +1,5 @@
-package com.eb.appsfx.aiplayground;
+package com.eb.appsfx.aiplayground.app;
 
-import com.eb.appsfx.aiplayground.gui.AiPlaygroundAppCtrl;
-import com.eb.appsfx.ebwoerterbuch.gui.WbAppCtrl;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

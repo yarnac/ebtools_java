@@ -11,7 +11,9 @@ public class LlmModel {
     private String modelName;
 
     @Override
-    public String toString() {return company + " " +  modelName ;}
+    public String toString() {return  modelName ;}
+
+    public String toLongString() {return  company + " " + modelName ;}
 
     public boolean isAnthropic()
     {

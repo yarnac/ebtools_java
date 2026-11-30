@@ -1,4 +1,4 @@
-package com.eb.appsfx.aiplayground.gui;
+package com.eb.appsfx.aiplayground.infrastructure;
 
 import lombok.Getter;
 import lombok.Setter;

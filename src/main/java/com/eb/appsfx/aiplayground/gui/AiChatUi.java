@@ -16,18 +16,17 @@ public class AiChatUi {
     private ToolBar toolbarOutput;
     private TextArea edOutput;
     private SplitPane splitPaneInOut;
-    private Button sendRequestButton;
 
     public AiChatUi() {
+
         initializeView();
     }
 
     private void initializeView() {
-        // Create panels with toolbars for each text area
+
         toolbarInputSystem = new ToolBar();
         edInputSystem = new TextArea();
         BorderPane inputSystemPanel = createPanelWithToolbar("Input System", toolbarInputSystem, edInputSystem);
-
 
         toolbarInputUser = new ToolBar();
         edInputUser = new TextArea();
@@ -35,21 +34,19 @@ public class AiChatUi {
 
         toolbarOutput = new ToolBar();
         edOutput = new TextArea();
-        BorderPane outputPanel = createPanelWithToolbar("Output", toolbarOutput, edOutput);
+        BorderPane outputPanel = createPanelWithToolbar("", toolbarOutput, edOutput);
 
         splitPaneInOut = new SplitPane(inputSystemPanel, inputUserPanel, outputPanel);
         splitPaneInOut.setOrientation(Orientation.VERTICAL);
-
-        sendRequestButton = new Button("Send Request");
-        toolbarOutput.getItems().add(sendRequestButton);
     }
 
     private BorderPane createPanelWithToolbar(String title, ToolBar toolbar, TextArea edit) {
         BorderPane panel = new BorderPane();
 
-        Label titleLabel = new Label(title);
-        toolbar.getItems().add(titleLabel);
-
+        if (title != null && title.length() > 0) {
+            Label titleLabel = new Label(title);
+            toolbar.getItems().add(titleLabel);
+        }
         panel.setTop(toolbar);
         panel.setCenter(edit);
 
@@ -59,23 +56,18 @@ public class AiChatUi {
     public void setInputSystemText(String inputText) {
         edInputSystem.setText(inputText);
     }
-
     public String getInputSystemText() {
         return edInputSystem.getText();
     }
-
     public void setInputUserText(String inputText) {
         edInputUser.setText(inputText);
     }
-
     public String getInputUserText() {
         return edInputUser.getText();
     }
-
     public void setOutputText(String outputText) {
         edOutput.setText(outputText);
     }
-
     public String getOutputText() {
         return edOutput.getText();
     }

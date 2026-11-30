@@ -1,4 +1,4 @@
-package com.eb.appsfx.aiplayground.gui;
+package com.eb.appsfx.aiplayground.infrastructure;
 
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.api.LlmRequestService;
