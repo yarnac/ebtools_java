@@ -10,6 +10,9 @@ tomcat
 .metadata/
 .recommenders/
 
+javafx-sdk-21.0.13.1
+*.eb*
+error.log
 # Binaries
 *.7z
 *.dmg
