@@ -1,4 +1,4 @@
-package com.eb.appsfx;
+package com.eb.experimental.fxsamples;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;

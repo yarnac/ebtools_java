@@ -1,9 +1,11 @@
 package com.eb.appsfx.aiplayground.gui;
 
+import com.eb.appsfx.aiplayground.app.AiCodeGeneratorViewCtrl;
 import com.eb.appsfx.aiplayground.infrastructure.AiRequestController;
 import com.eb.appsfx.aiplayground.infrastructure.AiRequestResponse;
 import com.eb.appsfx.aiplayground.infrastructure.RequestService;
 import com.eb.appsfx.aiplayground.infrastructure.RequestServiceImpl;
+import com.eb.base.ai_service.codegen.AiCodeGeneratorFrame;
 import com.eb.base.ai_service.llm_client.infrastructure.LlmModel;
 import com.eb.base.ai_service.llm_client.infrastructure.LlmModelProvider;
 import com.eb.base.ai_service.llm_client.infrastructure.ollama.OllamaClient;
@@ -11,7 +13,10 @@ import com.eb.fxbase.gui.GuiDecoratorToolBarsFx;
 import com.eb.fxbase.gui.GuiPersister;
 import com.eb.fxbase.gui.IC;
 import javafx.application.Platform;
+import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
+import javafx.stage.Stage;
+import javafx.stage.Window;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -25,6 +30,7 @@ public class AiChatCtrl {
     private final ComboBox<LlmModel> cbModels;
     @Getter
     private final ComboBox<String> cbHosts;
+    private final Stage stage;
     @Getter
     @Setter
     private LlmModel model;
@@ -34,9 +40,12 @@ public class AiChatCtrl {
     @Setter
     @Getter
     private String host;
+    private AiCodeGeneratorViewCtrl codeGenCtrl;
+    private GuiPersister guiPersister;
 
-    public AiChatCtrl(AiChatUi aiChatUi) {
+    public AiChatCtrl(AiChatUi aiChatUi, Stage stage) {
 
+        this.stage = stage;
         viewSight = aiChatUi;
         RequestService service = new RequestServiceImpl() {
         };
@@ -56,8 +65,17 @@ public class AiChatCtrl {
         cbModels.setValue(models.get(0));
         decorator.addToolbarButton("Get Ollama Models", IC.HELP_BLUE,  () -> showOllamaModelsFromClient());
 
+        decorator.addToolbarButton("Open Codegen", IC.BOX_FLOW, () -> openCodeGenCtrl());
+
         cbHosts = decorator.addToolbarComboBox("Hosts", hosts, 80, (h)->setHost(h));
         cbHosts.setValue(hosts.get(1));
+    }
+
+    private void openCodeGenCtrl() {
+        Stage newStage = new Stage();
+        newStage.initOwner(stage);
+        codeGenCtrl = new AiCodeGeneratorViewCtrl(newStage);
+        codeGenCtrl.setCode(viewSight.getOutputText());
     }
 
     public void sendRequest(boolean appendToRequest) {
@@ -72,6 +90,7 @@ public class AiChatCtrl {
     }
 
     public void registerAtGuiPersister(GuiPersister guiPersister) {
+        this.guiPersister = guiPersister;
         guiPersister.registerControl("AiChat-CbModels", getCbModels());
         guiPersister.registerControl("AiChat-CbHosts", getCbHosts());
         guiPersister.registerControl("SplitIO", viewSight.getSplitPaneInOut());

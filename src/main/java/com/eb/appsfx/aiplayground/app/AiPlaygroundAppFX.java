@@ -7,7 +7,7 @@ public class AiPlaygroundAppFX extends Application {
 
     @Override
     public void start(Stage stage) {
-        AiPlaygroundAppCtrl ctrl = new AiPlaygroundAppCtrl(stage);
+        AiPlaygroundViewCtrl ctrl = new AiPlaygroundViewCtrl(stage);
     }
 
 
