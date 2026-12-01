@@ -15,7 +15,7 @@ public class AiCodeGeneratorFrame extends JFrame {
     public static void main(String[] args) {
         AiCodeGeneratorFrame frame = new AiCodeGeneratorFrame();
         SwingUtilities.invokeLater(()-> {
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             frame.setVisible(true);
         });
 
