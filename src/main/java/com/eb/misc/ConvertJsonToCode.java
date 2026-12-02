@@ -5,10 +5,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-import java.util.stream.Collectors;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ConvertJsonToCode {
 
@@ -28,7 +27,6 @@ public class ConvertJsonToCode {
             throw new IllegalArgumentException("Dateiname und Zielverzeichnis dürfen nicht null sein.");
         }
 
-        ObjectMapper mapper = new ObjectMapper();
         Path targetPath = Paths.get(targetDirectory);
         Path inputPath = Paths.get(fileName);
 
@@ -38,7 +36,7 @@ public class ConvertJsonToCode {
         // JSON einlesen
         List<CodeFile> codeFiles;
         try (var reader = Files.newBufferedReader(inputPath, StandardCharsets.UTF_8)) {
-            codeFiles = mapper.readValue(reader, new TypeReference<List<CodeFile>>() {});
+            codeFiles = JsonUtil.getObjMapper().readValue(reader, new TypeReference<List<CodeFile>>() {});
         }
 
         // Dateien in Zielverzeichnis schreiben

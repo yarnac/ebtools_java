@@ -3,10 +3,9 @@ package com.eb.base.ai_service.llm_client.infrastructure.openai;
 import com.eb.base.ai_service.llm_client.infrastructure.ILlmClient;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.api.LlmResponse;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.ai_service.llm_client.infrastructure.TokenLogger;
 import com.eb.base.ai_service.llm_client.infrastructure.contentmapping.LlmRequestJsonMapper;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -19,15 +18,12 @@ import java.util.*;
 public class OpenAiClient implements ILlmClient {
 
     private final HttpClient httpClient;
-    private final ObjectMapper mapper;
+
     private final String apiKey;
 
     public OpenAiClient(HttpClient newHttpClient, String newApiKey) {
         httpClient = newHttpClient;
         apiKey = newApiKey;
-
-        mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
 
     @Override
@@ -54,7 +50,7 @@ public class OpenAiClient implements ILlmClient {
             throw new RuntimeException("Error response from OpenAI: " + responseBody);
 
         }
-        OpenAiResponse openAiResponse = mapper.readValue(responseBody , OpenAiResponse.class);
+        OpenAiResponse openAiResponse = JsonUtil.getObjMapper().readValue(responseBody , OpenAiResponse.class);
 
         LlmResponse llmResponse = new LlmResponse();
         List<OpenAiResponse.Output> output = openAiResponse.getOutput();

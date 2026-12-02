@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -20,7 +20,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class WebsearchHttpClient {
 
     private final HttpClient httpClient;
-    private final ObjectMapper objectMapper;
     private final String apiKey;
     private final String apiUrl;
 
@@ -32,7 +31,6 @@ public class WebsearchHttpClient {
         this.httpClient = HttpClient.newBuilder()
             .version(Version.HTTP_2)
             .build();
-        this.objectMapper = new ObjectMapper();
         this.apiKey = apiKey;
         this.apiUrl = apiUrl;
     }
@@ -54,7 +52,7 @@ public class WebsearchHttpClient {
         payload.put("include_answers", true);
         payload.put("include_images", false);
 
-        String jsonBody = objectMapper.writeValueAsString(payload);
+        String jsonBody = JsonUtil.getObjMapper().writeValueAsString(payload);
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(apiUrl))
@@ -68,7 +66,7 @@ public class WebsearchHttpClient {
             throw new IOException("Websearch API failed: " + response.statusCode() + ", body: " + response.body());
         }
 
-        JsonNode json = objectMapper.readTree(response.body());
+        JsonNode json = JsonUtil.getObjMapper().readTree(response.body());
         List<WebsearchTool.SearchResult> results = new ArrayList<>();
 
         JsonNode resultsNode = json.path("results");

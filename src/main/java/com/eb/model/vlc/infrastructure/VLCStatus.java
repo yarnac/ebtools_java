@@ -1,5 +1,6 @@
 package com.eb.model.vlc.infrastructure;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 
 import java.net.URI;
 import java.net.http.*;
@@ -50,8 +51,7 @@ public class VLCStatus {
                             HttpResponse.BodyHandlers.ofString());
             System.out.println(response.body());
 
-            ObjectMapper mapper = new ObjectMapper();
-            VlcResponse vlcResponse = mapper.readValue(response.body(), VlcResponse.class);
+            VlcResponse vlcResponse = JsonUtil.getObjMapper().readValue(response.body(), VlcResponse.class);
 
             String filename = vlcResponse.information.category
                     .path("meta")

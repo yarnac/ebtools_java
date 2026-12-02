@@ -8,11 +8,6 @@ import com.eb.base.ai_service.llm_client.api.LlmResponse;
 import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.ai_service.llm_client.infrastructure.TokenLogger;
 import com.eb.base.ai_service.llm_client.infrastructure.contentmapping.LlmRequestJsonMapper;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.json.JsonReadFeature;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -26,14 +21,11 @@ import java.util.stream.Collectors;
 public class AnthropicClient implements ILlmClient {
 
     private static final int DEFAULT_MAX_TOKENS = 20000;
-    private final ObjectMapper mapper;
     private final HttpClient httpClient;
     private final String apiKey;
 
     public AnthropicClient(HttpClient newHttpClient, String newApiKey) {
         httpClient = newHttpClient;
-        mapper = new ObjectMapper()
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         apiKey = newApiKey;
     }
 
@@ -77,11 +69,8 @@ public class AnthropicClient implements ILlmClient {
         }
 
 
-
-        ObjectMapper mapper = JsonUtil.getObjectMapper();
-
         AnthropicResponse anthropicAiResponse =
-                mapper.readValue(respBody, AnthropicResponse.class);
+                JsonUtil.getObjMapper().readValue(respBody, AnthropicResponse.class);
 
         String answer = anthropicAiResponse.getContent().stream()
                 .filter(c -> "text".equals(c.getType()))

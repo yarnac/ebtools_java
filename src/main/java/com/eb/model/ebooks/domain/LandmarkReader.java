@@ -1,8 +1,8 @@
 package com.eb.model.ebooks.domain;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.io.FileUtil;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.List;
@@ -60,7 +60,6 @@ public class LandmarkReader {
         config.setSprachen(sprachen);
         lineNr++;
 
-        ObjectMapper mapper = new ObjectMapper();
 
         while (lineNr < split.length) {
             String[] parts = split[lineNr++].split(" ");
@@ -70,7 +69,7 @@ public class LandmarkReader {
             item.setLandmarkNr(Integer.parseInt(parts[1]));
             for (int i=0; i<config.getSprachen().length; i++) {
 
-                item.getSearchTexte().add(mapper.readerFor(String.class).readValue(split[lineNr++]));
+                item.getSearchTexte().add(JsonUtil.getObjMapper().readerFor(String.class).readValue(split[lineNr++]));
 
             }
             lineNr++;

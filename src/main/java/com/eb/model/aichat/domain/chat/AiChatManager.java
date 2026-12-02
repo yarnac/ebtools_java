@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.model.aichat.domain.context.ContextManager;
 import com.eb.model.aichat.domain.context.ContextWithFiles;
 import com.eb.base.ai_service.llm_client.infrastructure.LlmModelProvider;
@@ -16,7 +17,6 @@ import com.eb.base.inifile.api.IniFile;
 import com.eb.base.io.FileUtil;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.databind.type.CollectionType;
@@ -29,7 +29,6 @@ public class AiChatManager {
     private List<ContextWithFiles> availableEntwicklungsKontexte;
     private List<AiChat> availableSessions = new ArrayList<>();
     private final IniFileFactory iniFileFactory;
-    private final ObjectMapper objectMapper;
 
     private static AiChatManager current;
     private ContextManager contextManager;
@@ -42,13 +41,12 @@ public class AiChatManager {
     }
 
     public AiChatManager() {
-        this(new DefaultIniFileFactory(), createMapper());
+        this(new DefaultIniFileFactory());
         contextManager = AiContextProvider.getContextManager();
     }
 
-    public AiChatManager(IniFileFactory iniFileFactory, ObjectMapper objectMapper) {
+    public AiChatManager(IniFileFactory iniFileFactory) {
         this.iniFileFactory = iniFileFactory;
-        this.objectMapper = objectMapper;
         contextManager = AiContextProvider.getContextManager();
 
         loadChats();
@@ -64,15 +62,6 @@ public class AiChatManager {
         return LlmModelProvider.getCurrent();
     }
 
-
-    private static ObjectMapper createMapper() {
-        return JsonMapper.builder()
-                .enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                .registerSubtypes(JavaTimeModule.class)
-                .build();
-    }
 
     private void loadChats() {
         // placeholder: you need your folder helper like EbGetAllFiles
@@ -132,8 +121,8 @@ public class AiChatManager {
             String json = Files.readString(Paths.get(filePath), StandardCharsets.UTF_8);
             // In C#: AiChatSerializer.DeserializeAiChatMessages(json)
             // Here we assume direct mapping to AiChatMessage list.
-            CollectionType type = objectMapper.getTypeFactory().constructCollectionType(List.class, AiChatMessage.class);
-            List<AiChatMessage> result = objectMapper.readValue(json, type);
+            CollectionType type = JsonUtil.getObjMapper().getTypeFactory().constructCollectionType(List.class, AiChatMessage.class);
+            List<AiChatMessage> result = JsonUtil.getObjMapper().readValue(json, type);
             chat.setMessages(result);
             if (result.isEmpty() || result.get(0).getVersion() == null) {
                 // Deprecated conversion omitted for brevity.

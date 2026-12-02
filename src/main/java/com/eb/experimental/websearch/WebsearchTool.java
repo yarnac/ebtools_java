@@ -9,7 +9,8 @@ import java.net.http.HttpClient.Version;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.databind.JsonNode;
 
 /**
@@ -20,14 +21,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class WebsearchTool {
 
     private final HttpClient httpClient;
-    private final ObjectMapper objectMapper;
     private final String ollamaBaseUrl;
 
     public WebsearchTool(String ollamaBaseUrl) {
         this.httpClient = HttpClient.newBuilder()
             .version(Version.HTTP_2)
             .build();
-        this.objectMapper = new ObjectMapper();
         this.ollamaBaseUrl = ollamaBaseUrl.endsWith("/") ? ollamaBaseUrl : ollamaBaseUrl + "/";
     }
 
@@ -61,7 +60,7 @@ public class WebsearchTool {
         requestMap.put("stream", false);
 
         // 3. Serialisiere JSON
-        String jsonBody = objectMapper.writeValueAsString(requestMap);
+        String jsonBody = JsonUtil.getObjMapper().writeValueAsString(requestMap);
 
         // 4. Sende HTTP POST
         HttpRequest request = HttpRequest.newBuilder()
@@ -78,7 +77,7 @@ public class WebsearchTool {
                 + ", body: " + response.body());
         }
 
-        JsonNode jsonNode = objectMapper.readTree(response.body());
+        JsonNode jsonNode = JsonUtil.getObjMapper().readTree(response.body());
         String messageContent = jsonNode.path("message").path("content").asText();
 
         return messageContent != null ? messageContent : "Keine Antwort erhalten.";
@@ -119,7 +118,7 @@ public class WebsearchTool {
             "stream", false
         );
 
-        String jsonBody = objectMapper.writeValueAsString(requestMap);
+        String jsonBody = JsonUtil.getObjMapper().writeValueAsString(requestMap);
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(ollamaBaseUrl + "api/chat"))
@@ -133,7 +132,7 @@ public class WebsearchTool {
             throw new RuntimeException("Ollama API failed: " + response.body());
         }
 
-        JsonNode jsonNode = objectMapper.readTree(response.body());
+        JsonNode jsonNode = JsonUtil.getObjMapper().readTree(response.body());
         return jsonNode.path("message").path("content").asText();
     }
 

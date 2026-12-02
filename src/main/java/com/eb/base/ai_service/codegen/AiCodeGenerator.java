@@ -1,10 +1,10 @@
 package com.eb.base.ai_service.codegen;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.extensions.FileExtensions;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -30,7 +30,6 @@ public class AiCodeGenerator {
 
     private static final Logger LOGGER = Logger.getLogger(AiCodeGenerator.class.getName());
     // Thread-sicher und singleton-artig kacheln wir den ObjectMapper
-    private static final ObjectMapper MAPPER = new ObjectMapper();
 
 
     public AiCodeGenerator(String namespace, String targetDirectory) {
@@ -45,7 +44,7 @@ public class AiCodeGenerator {
             return;
         }
 
-        JsonNode root = MAPPER.readTree(jsonText);
+        JsonNode root = JsonUtil.getObjMapper().readTree(jsonText);
         if (!root.isArray()) {
             throw new IllegalArgumentException("Erwartet wird ein JSON-Array, kein Objekt oder String.");
         }
@@ -94,9 +93,8 @@ public class AiCodeGenerator {
 
     private List<AiCodeGeneratorCodeDatei> getDateien(String jsonInput)
     {
-        ObjectMapper objectMapper = new ObjectMapper();
         try {
-            List<AiCodeGeneratorCodeDatei> codeFiles = objectMapper.readValue(
+            List<AiCodeGeneratorCodeDatei> codeFiles = JsonUtil.getObjMapper().readValue(
                     jsonInput,
                     new TypeReference<List<AiCodeGeneratorCodeDatei>>() {}
             );

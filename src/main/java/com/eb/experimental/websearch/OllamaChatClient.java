@@ -8,7 +8,8 @@ import java.net.http.HttpResponse;
 import java.net.http.HttpClient.Version;
 import java.util.List;
 import java.util.Map;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 
 /**
  * Einfacher Ollama HTTP Client für /api/chat.
@@ -17,14 +18,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class OllamaChatClient {
 
     private final HttpClient httpClient;
-    private final ObjectMapper objectMapper;
     private final String baseUrl;
 
     public OllamaChatClient(String baseUrl) {
         this.httpClient = HttpClient.newBuilder()
             .version(Version.HTTP_2)
             .build();
-        this.objectMapper = new ObjectMapper();
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
     }
 
@@ -35,7 +34,7 @@ public class OllamaChatClient {
             "stream", false
         );
 
-        String jsonBody = objectMapper.writeValueAsString(requestMap);
+        String jsonBody = JsonUtil.getObjMapper().writeValueAsString(requestMap);
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(baseUrl + "api/chat"))
@@ -49,7 +48,7 @@ public class OllamaChatClient {
             throw new IOException("Ollama /api/chat failed: " + response.body());
         }
 
-        return objectMapper.readTree(response.body())
+        return JsonUtil.getObjMapper().readTree(response.body())
             .path("message")
             .path("content")
             .asText();

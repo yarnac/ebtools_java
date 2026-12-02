@@ -1,0 +1,39 @@
+= FxGen
+
+== Einleitung
+
+In dieser Dokumentation soll ein Generator für JavaFx Guis beschrieben werden. Der Generator erzeugt mit einem Builder einen Baum, dessen Knoten jeweils JavaFx Nodes sind.
+
+== Builder
+Der Builder liefert sich selbst oder einen weiteren Builder
+
+Dem Builder können einfache Zeilen mit JavaFx Controls zugefügt werden.
+Es können ChildBuilder hinzufügt werden, die selbst wieder jeweils eine neue GridPane in einem
+Container erzeugen
+
+[source,java]
+----
+builder
+    .addRow(new ToolBar())
+    .startSplitPane()           // Liefert einen neuen Builder für ein erstes GridPane in dem SplitPane
+        .addRow("Person", new TextField())
+        .addRow("Memo", new TextArea())
+        .nextSplitPaneItem()    // Liefert einen neuen Builder für das zweite Grid Pane
+        .addRow("Unternehmen", new TextField())
+        .addRow("Unternehmen", new TextField())
+        .stopAndAddSplitPane() // liefert den ParentBuilder
+    .addRow()
+    .build()                    // liefert die GridPane mit allen Elementen
+----
+
+== Idee der Rekursion
+
+SplitPaneBuilder
+
+
+
+
+== GridPanes
+Der Wurzelknoten entspricht einem GridPane. Wird , in dem reihenweise Knoten hinzugefügt werden.
+
+

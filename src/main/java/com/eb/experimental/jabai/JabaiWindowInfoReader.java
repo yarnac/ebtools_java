@@ -1,4 +1,5 @@
 package com.eb.experimental.jabai;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -16,7 +17,7 @@ public class JabaiWindowInfoReader {
     private final ObjectMapper objectMapper;
 
     public JabaiWindowInfoReader() {
-        this.objectMapper = new ObjectMapper();
+        this.objectMapper = JsonUtil.getObjMapper();
         // Schreibe JSON formatiert (Pretty Print) für bessere Lesbarkeit der Datei
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
     }

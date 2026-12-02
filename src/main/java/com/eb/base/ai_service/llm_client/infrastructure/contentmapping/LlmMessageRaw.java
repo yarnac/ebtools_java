@@ -1,8 +1,8 @@
 package com.eb.base.ai_service.llm_client.infrastructure.contentmapping;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,9 +27,8 @@ public class LlmMessageRaw {
 
     @JsonIgnore
     public String getJsonString() {
-        ObjectMapper objectMapper = new ObjectMapper();
         try {
-            return objectMapper.writeValueAsString(this);
+            return JsonUtil.getObjMapper().writeValueAsString(this);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

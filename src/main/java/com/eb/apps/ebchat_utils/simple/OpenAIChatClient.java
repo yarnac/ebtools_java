@@ -1,8 +1,9 @@
 package com.eb.apps.ebchat_utils.simple;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
+
 import java.net.URI;
 import java.net.http.*;
 import java.util.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import static java.lang.System.out;
 
@@ -11,9 +12,7 @@ public class OpenAIChatClient {
     private static final String API_KEY = System.getenv("OPENAI_API_KEY");
     //private static final String URL = "https://api.openai.com/v1/chat/completions";
     private static final String URL = "http://air-von-ekkart:11434/v1/chat/completions";
-
     private static final List<Map<String, String>> messages = new ArrayList<>();
-    private static final ObjectMapper mapper = new ObjectMapper();
 
     public static void main(String[] args) throws Exception {
 
@@ -65,7 +64,7 @@ public class OpenAIChatClient {
         body.put("model", "qwen3:8B");
         body.put("messages", messages);
 
-        String json = mapper.writeValueAsString(body);
+        String json = JsonUtil.getObjMapper().writeValueAsString(body);
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(URL))
@@ -80,7 +79,7 @@ public class OpenAIChatClient {
         out.println("Body: " + response.body());
 
         // sehr simple Extraktion (ohne vollständiges DTO Mapping)
-        Map<?, ?> map = mapper.readValue(response.body(), Map.class);
+        Map<?, ?> map = JsonUtil.getObjMapper().readValue(response.body(), Map.class);
         List<?> choices = (List<?>) map.get("choices");
         Map<?, ?> first = (Map<?, ?>) choices.get(0);
         Map<?, ?> message = (Map<?, ?>) first.get("message");

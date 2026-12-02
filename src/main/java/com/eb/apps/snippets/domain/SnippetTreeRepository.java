@@ -1,13 +1,12 @@
 package com.eb.apps.snippets.domain;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 
 import java.io.File;
 import java.io.IOException;
 
 public class SnippetTreeRepository {
     String fileName;
-    ObjectMapper objectMapper = new ObjectMapper();
 
     public SnippetTreeRepository(String fileName) {
         this.fileName = fileName;
@@ -15,7 +14,7 @@ public class SnippetTreeRepository {
 
     public SnippetTree loadSnippetTree() {
         try {
-            return objectMapper.readValue(new File(fileName), SnippetTree.class);
+            return JsonUtil.getObjMapper().readValue(new File(fileName), SnippetTree.class);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -23,7 +22,7 @@ public class SnippetTreeRepository {
 
     public void saveSnippetTree(SnippetTree snippetTree) {
         try {
-            objectMapper.writeValue(new File(fileName), snippetTree);
+            JsonUtil.getObjMapper().writeValue(new File(fileName), snippetTree);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

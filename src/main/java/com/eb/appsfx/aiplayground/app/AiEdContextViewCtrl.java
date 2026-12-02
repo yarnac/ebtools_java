@@ -18,7 +18,7 @@ public class AiEdContextViewCtrl {
         this.stage = primaryStage;
         initializeView();
         stage.setScene(new Scene(view.createGridPane(), 520, 450));
-        stage.setTitle("Ai-Ed-Context FX");
+        stage.setTitle("Ed-Context FX");
 
         stage.show();
     }

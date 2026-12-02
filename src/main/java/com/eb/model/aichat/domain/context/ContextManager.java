@@ -1,12 +1,7 @@
 package com.eb.model.aichat.domain.context;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.fasterxml.jackson.databind.type.CollectionType;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,7 +15,6 @@ import java.util.stream.Collectors;
 
 public class ContextManager {
 
-    private final ObjectMapper objectMapper;
     private final String contextFilePath;
     private List<ContextWithFiles> availableKontexte = new ArrayList<>();
 
@@ -34,13 +28,12 @@ public class ContextManager {
     }
 
     public ContextManager(String filePath) {
-        objectMapper = createMapper();
         contextFilePath = filePath;
         readKontexte();
     }
 
     public void writeKontexte() throws IOException {
-        String json = objectMapper.writeValueAsString(availableKontexte);
+        String json = JsonUtil.getObjMapper().writeValueAsString(availableKontexte);
         Files.writeString(Paths.get(contextFilePath), json, StandardCharsets.UTF_8);
     }
 
@@ -52,8 +45,8 @@ public class ContextManager {
         }
         try {
             String json = Files.readString(file.toPath(), StandardCharsets.UTF_8);
-            CollectionType type = objectMapper.getTypeFactory().constructCollectionType(List.class, ContextWithFiles.class);
-            this.availableKontexte = objectMapper.readValue(json, type);
+            CollectionType type = JsonUtil.getObjMapper().getTypeFactory().constructCollectionType(List.class, ContextWithFiles.class);
+            this.availableKontexte = JsonUtil.getObjMapper().readValue(json, type);
         } catch (Exception e) {
             this.availableKontexte = new ArrayList<>();
         }
@@ -83,13 +76,4 @@ public class ContextManager {
         return availableKontexte;
     }
 
-    private static ObjectMapper createMapper() {
-        return JsonMapper
-                .builder()
-                .enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                .registerSubtypes(JavaTimeModule.class)
-                .build();
-    }
 }

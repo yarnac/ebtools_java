@@ -3,9 +3,9 @@ package com.eb.base.ai_service.llm_client.infrastructure.contentmapping;
 import com.eb.base.ai_service.llm_client.api.LlmMessage;
 import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.api.Parameter;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.ai_service.llm_client.infrastructure.LlmModelProvider;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,9 +35,8 @@ public class LlmRequestJsonMapper {
             if (isAllowedParameter(parameter.getName(), llmRequest.getModel()))
                 body.put(parameter.getName(), parameter.getValue());
 
-        ObjectMapper jsonMapper = new ObjectMapper();
         try {
-            String json = jsonMapper.writeValueAsString(body);
+            String json = JsonUtil.getObjMapper().writeValueAsString(body);
             return json;
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);

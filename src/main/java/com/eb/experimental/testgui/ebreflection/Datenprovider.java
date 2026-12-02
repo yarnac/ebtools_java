@@ -1,9 +1,9 @@
 package com.eb.experimental.testgui.ebreflection;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.experimental.testgui.ebreflection.domain.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.danielbechler.diff.ObjectDifferBuilder;
 import de.danielbechler.diff.node.DiffNode;
 
@@ -75,29 +75,21 @@ public class Datenprovider {
         if (true)
             return result;
 
-
-
-
-
-
-
-        ObjectMapper mapper = new ObjectMapper();
-
         try {
-            String json = mapper.writerWithDefaultPrettyPrinter()
+            String json = JsonUtil.getObjMapper().writerWithDefaultPrettyPrinter()
                     .writeValueAsString(parcIT);
             System.out.println(json);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
 
-        JsonNode tree = mapper.valueToTree(parcIT);
+        JsonNode tree = JsonUtil.getObjMapper().valueToTree(parcIT);
 
         try {
-            mapper.writerWithDefaultPrettyPrinter()
+            JsonUtil.getObjMapper().writerWithDefaultPrettyPrinter()
                     .writeValue(new File("c:\\Data\\person.json"), ekkart);
 
-            Person p2 = mapper.readValue(new File("c:\\Data\\person.json"), Person.class);
+            Person p2 = JsonUtil.getObjMapper().readValue(new File("c:\\Data\\person.json"), Person.class);
 
             System.out.println(p2.getName()); // Alice
         } catch (IOException e) {

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eb.appsfx.aiplayground.app.AiCodeGeneratorViewCtrl">
+    <children>
+        <!-- Main Toolbar -->
+        <ToolBar fx:id="toolBarMain">
+            <items>
+                <Button text="Open IniFile" />
+            </items>
+        </ToolBar>
+        
+        <!-- Code Generation Toolbar -->
+        <ToolBar fx:id="toolBarSplitPane">
+            <items>
+                <Button text="Generate Code" />
+            </items>
+        </ToolBar>
+        
+        <!-- Second Code Generation Toolbar -->
+        <ToolBar fx:id="toolBarCode2">
+            <items>
+                <Button text="Generate Code" />
+            </items>
+        </ToolBar>
+        
+        <!-- Main Content Area with SplitPane -->
+        <SplitPane fx:id="splitPane" dividerPositions="0.5" VBox.vgrow="ALWAYS">
+            <items>
+                <!-- Left Panel -->
+                <VBox>
+                    <children>
+                        <Label text="Namespace:" />
+                        <TextField fx:id="edNamespace" />
+                        <Label text="Target Directory:" />
+                        <TextField fx:id="edTargetDir" />
+                    </children>
+                </VBox>
+                
+                <!-- Right Panel -->
+                <TextArea fx:id="edCode" wrapText="true" />
+            </items>
+        </SplitPane>
+    </children>
+</VBox>

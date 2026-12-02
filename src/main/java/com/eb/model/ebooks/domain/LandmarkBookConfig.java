@@ -1,8 +1,8 @@
 package com.eb.model.ebooks.domain;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.base.io.FileUtil;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -24,22 +24,20 @@ public class LandmarkBookConfig {
         StringBuilder strb = new StringBuilder();
         strb.append(sprache);
         strb.append("\r\n");
-        ObjectMapper mapper = new ObjectMapper();
         for (LandmarkBookItem item : landmarks) {
-            strb.append(mapper.writeValueAsString(item));
+            strb.append(JsonUtil.getObjMapper().writeValueAsString(item));
             strb.append("\r\n");
         }
         FileUtil.WriteText(fileName, strb.toString());
     }
 
     public static LandmarkBookConfig read(String fileName) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
 
         List<String> lines = FileUtil.readLines("UTF8", fileName);
         LandmarkBookConfig config = new LandmarkBookConfig();
         config.setSprache(lines.get(0));
         for (int i = 1; i < lines.size(); i++) {
-            config.landmarks.add(mapper.readValue(lines.get(i), LandmarkBookItem.class));
+            config.landmarks.add(JsonUtil.getObjMapper().readValue(lines.get(i), LandmarkBookItem.class));
         }
         return config;
     }

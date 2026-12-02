@@ -1,5 +1,6 @@
 package com.eb.base.ai_service.llmreqstore;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.model.aichat.domain.chat.AiChatMessage;
 import com.eb.model.aichat.domain.chat.AiEinstellungen;
 import com.eb.base.GlobaleEinstellungen;
@@ -9,11 +10,8 @@ import com.eb.base.extensions.FileExtensions;
 import com.eb.base.io.FileUtil;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
@@ -96,7 +94,7 @@ public class LlmRequestManager {
 
         try {
             String jsonString;
-            jsonString = createMapper().writeValueAsString(llmRequestStoreItem);
+            jsonString = JsonUtil.getObjMapper().writeValueAsString(llmRequestStoreItem);
             FileUtil.ensureDirectory(GetRequestsOrdner());
             Crypt.saveEncryptedFile(storeFilePathName, GlobaleEinstellungen.getSimplePassword(), jsonString);
             // Files.writeString(Paths.get(storeFilePathName), jsonString, StandardCharsets.UTF_8);
@@ -112,12 +110,11 @@ public class LlmRequestManager {
     }
 
     private void loadRequests() {
-        ObjectMapper objectMapper = createMapper();
         llmRequestStoreItemList.clear();
         llmRequestStoreItemsMap.clear();
         String[] fileNames = FileExtensions.ebGetFiles(GetRequestsOrdner(), "Request_*.dat");
         llmRequestStoreItemList.addAll(Arrays.stream(fileNames)
-                .map(x->readItem(x, objectMapper) )
+                .map(x->readItem(x) )
                 .toList());
         for(LlmRequestStoreItem llmRequestStoreItem : llmRequestStoreItemList)
         {
@@ -125,38 +122,18 @@ public class LlmRequestManager {
         }
     }
 
-    private static LlmRequestStoreItem readItem(String filePath, ObjectMapper objectMapper) {
+    private static LlmRequestStoreItem readItem(String filePath) {
         try {
             String json = Crypt.loadEncryptedFile(filePath, GlobaleEinstellungen.getSimplePassword());
             // In C#: AiChatSerializer.DeserializeAiChatMessages(json)
             // Here we assume direct mapping to AiChatMessage list.
 
-            CollectionType type = objectMapper.getTypeFactory().constructCollectionType(List.class, AiChatMessage.class);
-            LlmRequestStoreItem result = objectMapper.readValue(json, LlmRequestStoreItem.class);
+            CollectionType type = JsonUtil.getObjMapper().getTypeFactory().constructCollectionType(List.class, AiChatMessage.class);
+            LlmRequestStoreItem result = JsonUtil.getObjMapper().readValue(json, LlmRequestStoreItem.class);
             result.getLlmRequest().setRequestId(result.getRequestId());
             return result;
         } catch (Exception e) {
             return null;
         }
     }
-
-    private static ObjectMapper createMapper() {
-        return JsonMapper
-                .builder()
-                .enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                .registerSubtypes(JavaTimeModule.class)
-                .build();
-        /*
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES);
-        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        mapper.registerModule(new JavaTimeModule());
-        return mapper;
-         */
-    }
-
-
 }

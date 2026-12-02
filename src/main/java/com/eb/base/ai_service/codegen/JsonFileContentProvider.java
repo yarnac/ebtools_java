@@ -1,7 +1,7 @@
 package com.eb.base.ai_service.codegen;
 
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JsonFileContentProvider {
-
-    private static final ObjectMapper mapper = new ObjectMapper();
 
     /*Liest eine Datei und gibt ihren Inhalt als JSON-String zurück,
      * der deserialisierbar ist in List<Codedatei>
@@ -39,7 +37,7 @@ public class JsonFileContentProvider {
         StringBuilder strb = new StringBuilder();
         strb.append("```json\n");
         // Als JSON-String serialisieren
-        strb.append(mapper.writeValueAsString(codedateien)).append("\n");
+        strb.append(JsonUtil.getObjMapper().writeValueAsString(codedateien)).append("\n");
         strb.append("```\n");
         return strb.toString();
     }
@@ -67,7 +65,7 @@ public class JsonFileContentProvider {
 
         StringBuilder strb = new StringBuilder();
         strb.append("```json\n[");
-        strb.append(mapper.writeValueAsString(codedateien));
+        strb.append(JsonUtil.getObjMapper().writeValueAsString(codedateien));
         strb.append("]```\n");
 
         return strb.toString();

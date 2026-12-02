@@ -1,6 +1,7 @@
 package com.eb.apps.ebchat_client.gui;
 
 import com.eb.base.ai_service.codegen.CodeBlockReplacer;
+import com.eb.base.ai_service.llm_client.infrastructure.JsonUtil;
 import com.eb.swingbase.gui.fileprovider.GuiFileNameProvider;
 import com.eb.model.aichat.domain.chat.AiChat;
 import com.eb.model.aichat.domain.chat.AiChatManager;
@@ -20,7 +21,6 @@ import com.eb.swingbase.WindowUtility;
 import com.eb.swingbase.gui.IC;
 import com.eb.swingbase.gui.ICF;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Getter;
 
 import javax.swing.*;
@@ -161,8 +161,7 @@ public class AiInputOutputPanelCtrl {
 
         executor.execute(() -> {
             try {
-                ObjectMapper mapper = new ObjectMapper();
-                String json = mapper.writeValueAsString(actLlmRequest);
+                String json = JsonUtil.getObjMapper().writeValueAsString(actLlmRequest);
                 setWaitingModus();
                 LlmResponse response = LlmRequestService.sendSimpleRequest(
                         """                        
