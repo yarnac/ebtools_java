@@ -60,7 +60,7 @@ public class GridPaneBuilder implements ContainerBuilder {
 
     public GridPaneBuilder addRow(Node control) {
         GridPane.setConstraints(control, 0, rowIndex, columnCount, 1);
-        if (control instanceof TextArea || control instanceof SplitPane) {
+        if (control instanceof TextArea || control instanceof SplitPane || control instanceof TreeView) {
             GridPane.setVgrow(control, Priority.ALWAYS);
         }
         gridPane.add(control, 0, rowIndex);
@@ -98,8 +98,8 @@ public class GridPaneBuilder implements ContainerBuilder {
         return this;
     }
 
-    public SplitPaneBuilder startSplitPane() {
-        SplitPaneBuilder splitPaneBuilder = new SplitPaneBuilder();
+    public SplitPaneBuilder startSplitPane(SplitPane splitPane) {
+        SplitPaneBuilder splitPaneBuilder = new SplitPaneBuilder(splitPane);
         splitPaneBuilder.setParentBuilder(this);
         return splitPaneBuilder;
     }

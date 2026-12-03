@@ -121,9 +121,9 @@ public enum IC
 	}
 
     public String getFxImage() {
-		java.net.URL url = IC.class.getResource("/gr" + 24 + "/" + fileName + ".gif");
+		java.net.URL url = IC.class.getResource("/gr" + 16 + "/" + fileName + ".gif");
 		if (url == null) {
-			throw new IllegalStateException("Resource nicht gefunden: /gr/" + 24 + "/" + fileName + ".gif");
+			throw new IllegalStateException("Resource nicht gefunden: /gr/" + 16 + "/" + fileName + ".gif");
 		}
 
 		return url.toExternalForm();

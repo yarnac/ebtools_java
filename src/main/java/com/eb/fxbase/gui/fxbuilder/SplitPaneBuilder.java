@@ -8,9 +8,8 @@ public class SplitPaneBuilder implements ContainerBuilder {
     private SplitPane splitPane;
     private ContainerBuilder parentBuilder;
 
-    public SplitPaneBuilder() {
-        this.splitPane = new SplitPane();
-        this.splitPane.setOrientation(Orientation.VERTICAL);
+    public SplitPaneBuilder(SplitPane splitPane) {
+        this.splitPane = splitPane;
     }
 
     public SplitPaneBuilder setParentBuilder(ContainerBuilder parentBuilder) {

@@ -1,0 +1,12 @@
+.custom-tree-view {
+    -fx-padding: 10px;
+}
+
+.custom-tree-view .tree-cell {
+    -fx-padding: 0px 0px 0px 0px; /* Abstand oben/unten */
+    -fx-spacing: 10px; /* Abstand zwischen Elementen */
+}
+
+.custom-tree-view .tree-item > .tree-cell {
+    -fx-padding: 3px 0px 3px 0px;
+}

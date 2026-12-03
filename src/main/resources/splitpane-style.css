@@ -1,0 +1,26 @@
+/* Allgemeine SplitPane-Stile */
+.split-pane {
+    -fx-background-color: white;
+    -fx-padding: 0px;
+}
+
+/* SplitPane Divider */
+.split-pane-divider {
+    -fx-background-color: #ffaaaa;
+    -fx-border-color: #199999;
+    -fx-border-width: 1px;
+    -fx-pref-width: 5px;
+}
+
+/* Divider bei Hover */
+.split-pane-divider:hover {
+    -fx-background-color: #199999;
+}
+/* Bereich-Stile */
+.split-pane > .container {
+    -fx-padding: 0px;
+    -fx-background-color: white;
+    -fx-border-color: #f00;
+    -fx-border-width: 4px;
+    -fx-border-radius: 3px;
+}
