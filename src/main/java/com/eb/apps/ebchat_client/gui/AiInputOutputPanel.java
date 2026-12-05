@@ -3,6 +3,7 @@ package com.eb.apps.ebchat_client.gui;
 import com.eb.swingbase.UndoDecorator;
 import com.eb.swingbase.gui.EbSplitPanel;
 import com.eb.swingbase.gui.adapter.JTextPaneAdapter;
+import com.eb.swingbase.gui.persist.IComponentPersister;
 import lombok.Getter;
 
 import javax.swing.*;
@@ -75,10 +76,7 @@ public class AiInputOutputPanel extends JPanel {
     public  JTextPane getTextFieldInputPraefix() {
         if (textFieldInputPraefix == null) {
             textFieldInputPraefix = new JTextPane();
-
-            textFieldInputPraefix.setText("Übersetze ins Deutsche:");
         }
         return textFieldInputPraefix;
     }
-
 }

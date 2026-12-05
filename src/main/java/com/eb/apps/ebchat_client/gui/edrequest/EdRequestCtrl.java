@@ -15,6 +15,7 @@ import javax.swing.event.ListSelectionEvent;
 
 import java.awt.event.ActionEvent;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class EdRequestCtrl {
 
@@ -22,6 +23,7 @@ public class EdRequestCtrl {
     private LlmRequestManager manager;
     private LlmRequest actRequest;
     private EdRequestWindow window;
+    private Consumer<LlmRequest> externalLlmRequestConsumer;
 
 
     public EdRequestCtrl() {
@@ -33,6 +35,7 @@ public class EdRequestCtrl {
 
 
         decorator.toolBars().addContainer("tbRequests", window.getRequestsToolBar());
+        decorator.toolBars().addToolbarButton("Export Request", ICF.ExportOverlay, this::exportLlmRequest);
         decorator.toolBars().addToolbarButton("Delete Request", ICF.DeleteRed, this::deleteRequestClicked);
 
         decorator.toolBars().addContainer("tbMessages", window.getMessagesToolBar());
@@ -56,6 +59,12 @@ public class EdRequestCtrl {
 
         if (!manager.getLlmRequests().isEmpty())
             setSelectedRequest(manager.getLlmRequests().getFirst());
+    }
+
+    private void exportLlmRequest(ActionEvent actionEvent) {
+        if (externalLlmRequestConsumer != null && actRequest != null) {
+            externalLlmRequestConsumer.accept(actRequest);
+        }
     }
 
     private void handleSelectedMessage(ListSelectionEvent x) {
@@ -112,5 +121,11 @@ public class EdRequestCtrl {
 
     public static void main(String[] args) {
         EdRequestCtrl ctrl = new EdRequestCtrl();
+    }
+
+    public void onExportRequest(Consumer<LlmRequest> consumer) {
+
+        externalLlmRequestConsumer = consumer;
+
     }
 }

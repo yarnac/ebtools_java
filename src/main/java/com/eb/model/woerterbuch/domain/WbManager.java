@@ -1,5 +1,6 @@
 package com.eb.model.woerterbuch.domain;
 
+import com.eb.apps.ebwoerterbuch.gui.ShowCryptedFileDlg;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.base.io.FileUtil;
@@ -262,7 +263,9 @@ public class WbManager {
     }
 
     public void openCrypter(String s) {
-        
-    }
+		ShowCryptedFileDlg dlg = new ShowCryptedFileDlg();
+		dlg.setPasswort(s);
+		dlg.setVisible(true);
+	}
 }
 

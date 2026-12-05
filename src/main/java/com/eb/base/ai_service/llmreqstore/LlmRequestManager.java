@@ -56,6 +56,9 @@ public class LlmRequestManager {
             storeNewRequest(request);
             return;
         }
+        if (llmRequestStoreItem.getLlmRequest()!=request)
+            llmRequestStoreItem.setLlmRequest(request);
+
         storeRequestStoreItem(llmRequestStoreItem);
     }
 
@@ -90,6 +93,7 @@ public class LlmRequestManager {
     private void storeRequestStoreItem(LlmRequestStoreItem llmRequestStoreItem) {
         String storeFileName = "Request_" + llmRequestStoreItem.getLlmRequest().getRequestId() + ".dat";
         llmRequestStoreItem.setRequestId(llmRequestStoreItem.getLlmRequest().getRequestId());
+        llmRequestStoreItem.getLlmRequest().updateLastMessageTS();
         String storeFilePathName = FileExtensions.ebFileNameInDirectory(storeFileName, GetRequestsOrdner());
 
         try {

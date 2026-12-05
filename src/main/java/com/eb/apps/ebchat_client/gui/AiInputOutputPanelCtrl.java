@@ -21,6 +21,7 @@ import com.eb.swingbase.WindowUtility;
 import com.eb.swingbase.gui.IC;
 import com.eb.swingbase.gui.ICF;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
+import com.eb.swingbase.gui.persist.IComponentPersister;
 import lombok.Getter;
 
 import javax.swing.*;
@@ -365,5 +366,26 @@ public class AiInputOutputPanelCtrl {
     }
 
     public void handleRequestChanged(LlmRequest x) {
+    }
+
+    public void registerPersister(IComponentPersister persister) {
+
+        persister.addComponentItem(getCbChats(),"CbChats");
+        persister.addComponentItem(getCbModelle(),"CbModelle");
+
+        persister.addComponentItem(aiInputOutputPanel.getSplitPanelMessages().getSplitPane(),"SplitMessages");
+        persister.addComponentItem(aiInputOutputPanel.getSplitPanelInput().getSplitPane(),"SplitInput");
+
+        persister.addComponentItemCrypted(aiInputOutputPanel.getTextFieldInputPraefix(),"InputPraefix");
+        persister.addComponentItemCrypted(aiInputOutputPanel.getTextPaneInput(),"Input");
+        persister.addComponentItemCrypted(aiInputOutputPanel.getTextPaneOutput(),"Output");
+
+        persister.addComponentItem(aiInputOutputPanel.getSplitPanelInput(),"SplitInput");
+        persister.addComponentItem(aiInputOutputPanel.getSplitPanelMessages(), "SplitMessages");
+    }
+
+    public void setActRequest(LlmRequest request) {
+        actLlmRequest = request;
+
     }
 }

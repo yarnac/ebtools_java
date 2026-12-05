@@ -34,6 +34,7 @@ public class ShowCryptedFileDlg extends JFrame {
 
 	private String[] coreFileNames = new String[]{
 				"Cores/core.dat",
+				"Cores/core2.dat",
 				"Cores/core_handy_aktuell.dat",
 				"Cores/core_handy.dat",
 				"Cores/core_tablet.dat",

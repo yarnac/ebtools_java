@@ -22,7 +22,6 @@ public class GuiDecorator {
 	public GuiDecoratorMenuBars menuBars() { return menuBars; }
 	public GuiDecoratorToolBars toolBars() { return toolBars; }
 
-
 	private final List<Runnable> closeActions = new ArrayList<>();
 
 	public GuiDecorator() {
@@ -54,16 +53,54 @@ public class GuiDecorator {
 		WindowAdapter adapter = new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {
-				for(Runnable action : closeActions) {
-					action.run();
-				}
-				if (iniFile != null) {
-					iniFile.Write();
-				}
+				executeCloseActions(closeActions);
 			}
-		};
+        };
+
+		try {
+			Class<?> applicationClass = Class.forName("com.apple.eawt.Application");
+			Object application = applicationClass.getMethod("getApplication").invoke(null);
+
+			Class<?> quitHandlerClass = Class.forName("com.apple.eawt.QuitHandler");
+			Object quitHandler = java.lang.reflect.Proxy.newProxyInstance(
+					quitHandlerClass.getClassLoader(),
+					new Class[]{quitHandlerClass},
+					(proxy, method, args) -> {
+						if ("handleQuit".equals(method.getName())) {
+							executeCloseActions(closeActions);
+							System.exit(0);
+						}
+						return null;
+					}
+			);
+
+			applicationClass.getMethod("setQuitHandler", quitHandlerClass).invoke(application, quitHandler);
+
+		} catch (Exception e) {
+			// Fallback für Nicht-macOS-Systeme
+			System.out.println("Kein macOS QuitHandler verfügbar: " + e.getMessage());
+		}
 
 		this.frame.addWindowListener(adapter);
+	}
+
+	public void addCloseAction(Runnable action) {
+		closeActions.add(action);
+	}
+
+
+	private void executeCloseActions(List<Runnable> closeActions) {
+		if (closeActions.isEmpty()) {
+			return;
+		}
+		while(!closeActions.isEmpty()) {
+            Runnable closeAction = closeActions.get(0);
+			closeActions.remove(0);
+			closeAction.run();
+		}
+		if (iniFile != null) {
+			iniFile.Write();
+		}
 	}
 
 	/*
@@ -133,10 +170,6 @@ public class GuiDecorator {
 		});
 	}
 
-	public void addCloseAction(Runnable action) {
-		closeActions.add(action);
-	}
-
 	public void addOnEnterOrReturnPressed(JComponent component, Runnable runnable) {
 		component.addKeyListener(new KeyAdapter() {
 			@Override
@@ -149,7 +182,12 @@ public class GuiDecorator {
 		});
 	}
 
-	static class ReturnEnterKeyListener extends KeyAdapter {
+    public void executeCloseActionsIfNeeded() {
+		executeCloseActions(closeActions);
+
+    }
+
+    static class ReturnEnterKeyListener extends KeyAdapter {
 		@Override
 		public void keyPressed(KeyEvent e) {
 			if (e.getKeyCode() == KeyEvent.VK_ENTER) {

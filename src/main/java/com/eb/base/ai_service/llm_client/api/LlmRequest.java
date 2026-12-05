@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -17,6 +19,7 @@ import java.util.Objects;
 public class LlmRequest {
     @JsonProperty("model")
     private String model;
+    LocalDateTime lastMessageTS;
     List<LlmMessage> messages;
     List<Parameter> parameters;
 
@@ -25,7 +28,13 @@ public class LlmRequest {
     @Override
     public String toString() {
         if (StringExtensions.ebIsNilOrEmpty(contentMemo)) {
-            return getMessages().getFirst().getMessageString();
+            StringBuilder builder = new StringBuilder();
+            if (lastMessageTS != null) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+                builder.append(lastMessageTS.format(formatter)).append("\t");
+            }
+            builder.append(getMessages().getFirst().getMessageString());
+            return builder.toString();
         }
         return contentMemo;
     }
@@ -142,5 +151,10 @@ public class LlmRequest {
             lastLlmMessageInfo.user = llmMessage.getMessageString();
 
         return lastLlmMessageInfo;
+    }
+
+    public void updateLastMessageTS()
+    {
+        lastMessageTS = LocalDateTime.now();
     }
 }

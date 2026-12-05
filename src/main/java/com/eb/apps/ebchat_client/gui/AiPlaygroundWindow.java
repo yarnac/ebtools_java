@@ -25,10 +25,9 @@ public class AiPlaygroundWindow extends JFrame {
     private JToolBar toolBar;
 
 
-    @Getter
-    private final GuiDecorator decorator;
     private JTree historyTree;
 
+    @Getter
     private EbSplitPanel splitPanelMain;
 
     private PanelWithToolBar panelWithToolBarAuswahl;
@@ -40,27 +39,23 @@ public class AiPlaygroundWindow extends JFrame {
     private JPanel treePanel;
     @Getter
     private String toolbarTreePanelName;
+    @Getter
     private ContextEditorPanel contextEditorPanel;
 
-    @Getter
-    private ContextEditorPanelCtrl contextEditorPanelCtrl;
     private AiInputOutputPanel aiInputOutputPanel;
     @Getter
-    private AiInputOutputPanelCtrl aiInputOutputPanelCtrl;
+    private AiInputOutputPanelCtrl aiInputOutputPanelCtrl2;
 
 
-    public AiPlaygroundWindow(IniFile iniFile)
+    public AiPlaygroundWindow()
     {
-        myIniFile = iniFile;
+        setTitle("AI Playground");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
         initializeView();
 
+
         setFontSizes(FONTSIZE);
-
-        decorator = new GuiDecorator(this, myIniFile,"Einstellungen");
-
-        decorateMainToolbar();
-        decorateMessagesAuswahl();
-        decorateMessagesOutput();
     }
 
     private void setFontSizes(int fontSize, Component... components) {
@@ -76,24 +71,6 @@ public class AiPlaygroundWindow extends JFrame {
                 getTreePanel(),
                 aiInputOutputPanel.getStatusBarOutputLabel()
         );
-    }
-
-    private void decorateMessagesInput() {
-        decorator.toolBars().setCurrentContainer(aiInputOutputPanel.getSplitPanelMessages().getToolBar1Name());
-        decorator.toolBars().addToolbarButton("Speichern Input", IC.MB_PLAY, (x)->{});
-    }
-
-    private void decorateMessagesOutput() {
-        decorator.toolBars().setCurrentContainer(aiInputOutputPanel.getSplitPanelMessages().getToolBar2Name());
-        decorator.toolBars().addToolbarButton("Speichern Output", IC.MB_PLAY, (x)->{});
-    }
-
-    private void decorateMessagesAuswahl() {
-        decorator.toolBars().setCurrentContainer(splitPanelMain.getToolBar1Name());
-        decorator.toolBars().addToolbarButton("Speichern Auswahl", IC.MB_PLAY, (x)->{});
-    }
-
-    private void decorateMainToolbar() {
     }
 
     public void setOutputText(String answer) {
@@ -128,22 +105,10 @@ public class AiPlaygroundWindow extends JFrame {
         splitPanelMain.getToolBar2().setEnabled(b);
     }
 
-    public void registerPersister(IComponentPersister persister) {
-        persister.addComponentItem(getTextFieldInputPraefix(),"InputPraefix");
-        persister.addComponentItem(aiInputOutputPanel.getTextPaneInput(),"Input");
-        persister.addComponentItem(aiInputOutputPanel.getTextPaneOutput(),"Output");
-        persister.addComponentItem(splitPanelMain.getSplitPane(), "SplitPanelMain");
-        persister.addComponentItem(aiInputOutputPanel.getSplitPanelInput().getSplitPane(), "SplitPanelInput");
-
-    }
-
     public void setInputPraefixText(String userString) {
         aiInputOutputPanel.getTextFieldInputPraefix().setText(userString);
     }
 
-    public ContextEditorPanelCtrl getContextEditorCtrl() {
-        return contextEditorPanelCtrl;
-    }
 
     public void setInput(String sn) {
 
@@ -217,9 +182,6 @@ public class AiPlaygroundWindow extends JFrame {
 
     private void initializeView() {
         // Set frame properties
-        setTitle("AI Playground");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
         Image image = new ImageIcon(ICF.BulbOn.getImage(24)).getImage();
         setIconImage(image);
         if (GlobaleEinstellungen.isMacOs()) {
@@ -255,13 +217,11 @@ public class AiPlaygroundWindow extends JFrame {
         if (aiInputOutputPanel == null)
         {
             aiInputOutputPanel = new AiInputOutputPanel();
-            aiInputOutputPanelCtrl = new AiInputOutputPanelCtrl(aiInputOutputPanel, this);
         }
         return aiInputOutputPanel;
     }
 
     private void createAndAddSplitPanelMain() {
-
 
 
         splitPanelMain = new EbSplitPanel("MainSplitter", getContextEditorPanel() , getAiInputOutputPanel(), JSplitPane.HORIZONTAL_SPLIT);
@@ -272,16 +232,11 @@ public class AiPlaygroundWindow extends JFrame {
         splitPanelMain.getToolBar2().setVisible(false);
     }
 
-    private JTextPane getTextFieldInputPraefix() {
-        return aiInputOutputPanel.getTextPaneInput();
-    }
-
-    private JComponent getContextEditorPanel() {
+    public ContextEditorPanel getContextEditorPanel() {
         if (contextEditorPanel==null)
         {
             contextEditorPanel = new ContextEditorPanel(true);
             contextEditorPanel.getSplitPane().setOrientation(JSplitPane.VERTICAL_SPLIT);
-            contextEditorPanelCtrl = new ContextEditorPanelCtrl(contextEditorPanel);
         }
         return contextEditorPanel;
     }

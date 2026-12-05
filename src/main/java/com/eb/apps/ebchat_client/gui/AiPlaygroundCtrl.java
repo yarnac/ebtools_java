@@ -1,5 +1,6 @@
 package com.eb.apps.ebchat_client.gui;
 
+import com.eb.apps.ebchat_client.gui.edcontext.gui.ContextEditorPanelCtrl;
 import com.eb.apps.ebchat_client.gui.edrequest.EdRequestCtrl;
 import com.eb.base.GlobaleEinstellungen;
 import com.eb.apps.ebchat_client.gui.edcontext.app.ContextEditDlg;
@@ -17,7 +18,9 @@ import com.eb.base.inifile.api.IniFileProvider;
 import com.eb.model.aichat.domain.chat.AiChatManager;
 import com.eb.base.io.FileUtil;
 
+
 import javax.swing.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.util.concurrent.ExecutorService;
@@ -28,6 +31,8 @@ public class AiPlaygroundCtrl {
     private final LlmRequestManager llmRequestManager;
     private final AiInputOutputPanelCtrl aiInputOutputPanelCtrl;
     private final AiInputOutputPanel aiInputOutputPanel;
+    private final ContextEditorPanelCtrl contextEditorPanelCtrl;
+    private final IniFile myIniFile;
     AiPlaygroundWindow window;
     private GuiDecorator decorator;
 
@@ -38,45 +43,54 @@ public class AiPlaygroundCtrl {
 
     public AiPlaygroundCtrl() {
         setMyIcon();
-        IniFile iniFile = IniFileProvider.createIniFile("JavaAiPlaygroundCtrl.ini");
-        JsonFileAppendUtil.addAllowedDirectories(iniFile.getSectionValues("AllowedPaths"));
 
-        window = new AiPlaygroundWindow(iniFile);
-
-        aiInputOutputPanelCtrl = window.getAiInputOutputPanelCtrl();
-        aiInputOutputPanel = window.getAiInputOutputPanel();
-
-
-        decorator = window.getDecorator();
+        myIniFile = IniFileProvider.createIniFile("JavaAiPlaygroundCtrl.ini");
+        JsonFileAppendUtil.addAllowedDirectories(myIniFile.getSectionValues("AllowedPaths"));
         chatManager = AiChatManager.getCurrent();
         llmRequestManager = LlmRequestManager.current();
 
-        decorateMainToolbar();
-        decorateMenuBar();
-        decorateToolbarTree();
-        
-        IComponentPersister persister = ComponentPersisterFactory.createIniFilePersister(iniFile);
-        window.registerPersister(persister);
-        persister.addComponentItem(aiInputOutputPanelCtrl.getCbChats(),"CbChats");
 
-        persister.addComponentItem(aiInputOutputPanelCtrl.getCbModelle(),"CbModelle");
-        persister.addComponentItem(window.getAiInputOutputPanel().getSplitPanelMessages().getSplitPane(),"SplitMessages");
-        persister.addComponentItem(window.getAiInputOutputPanel().getSplitPanelInput().getSplitPane(),"SplitInput");
 
-        window.registerPersister(persister);
-        decorator.addCloseAction(persister::persistComponentItems);
-        persister.loadAndSetComponentItems();
+        window = new AiPlaygroundWindow();
+        aiInputOutputPanel = window.getAiInputOutputPanel();
 
-        window.getContextEditorCtrl().setPromptConsumer((String s)-> window.setInput(s));
-        window.getContextEditorCtrl().setPromptOutputConsumer((String s)-> window.setInput(s));
+        contextEditorPanelCtrl = new ContextEditorPanelCtrl(window.getContextEditorPanel());
+        aiInputOutputPanelCtrl = new AiInputOutputPanelCtrl(aiInputOutputPanel, window);
+
+        decorator = new GuiDecorator(window, myIniFile,"Einstellungen");
+
+        decorate();
+        registerPersister(myIniFile);
+
+
+        contextEditorPanelCtrl.setPromptConsumer((String s)-> window.setInput(s));
+        contextEditorPanelCtrl.setPromptOutputConsumer((String s)-> window.setInput(s));
 
         SwingUtilities.invokeLater(() -> {window.setVisible(true);});
 
         // ✅ Empfehlung der AI qwen3.5:9
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            decorator.executeCloseActionsIfNeeded();
             executor.shutdown();
         }));
 
+    }
+
+    private void registerPersister(IniFile iniFile) {
+        IComponentPersister persister = ComponentPersisterFactory.createCryptedIniFilePersister(iniFile);
+
+        aiInputOutputPanelCtrl.registerPersister(persister);
+
+
+        persister.addComponentItem(window.getSplitPanelMain().getSplitPane(), "SplitPanelMain");
+        SwingUtilities.invokeLater(() -> persister.loadAndSetComponentItems());
+        decorator.addCloseAction(persister::persistComponentItems);
+    }
+
+    private void decorate() {
+
+        decorateMainToolbar();
+        decorateMenuBar();
     }
 
     private void setMyIcon() {
@@ -95,39 +109,42 @@ public class AiPlaygroundCtrl {
 
     private void decorateMainToolbar() {
         GuiDecoratorToolBars toolBarDecorator = decorator.toolBars();
+
         toolBarDecorator.setCurrentContainer("MainToolbar");
 
         decorator.addEditIniFileButton(chatManager.getLlmModelProvider().getModelFileName());
 
         toolBarDecorator.addToolbarButton("Speichern Main", IC.SAVE_ADD, (x)->{});
-        toolBarDecorator.addToolbarButton("Edit Requests", ICF.Flowchart, (x)->{new EdRequestCtrl();});
+        toolBarDecorator.addToolbarButton("Edit Requests", ICF.Flowchart, this::openRequestEditor);
         toolBarDecorator.addToolbarButton("Edit Contexts", ICF.Code, (x)->{SwingUtilities.invokeLater(ContextEditDlg::Show);});
         toolBarDecorator.addToolbarButton("Open DataFiles", ICF.History_Edit, (x)-> {
             FileUtil.open(chatManager.getLlmModelProvider().getModelFileName());
         });
     }
 
-    private void decorateToolbarTree() {
-        String tbName = window.getToolbarTreePanelName();
-        window.getDecorator().toolBars().setCurrentContainer(tbName);
-        window.getDecorator().toolBars().addToolbarButton("Set Request", ICF.TextDocument_Export, x->handleSetRequest((LlmRequest) cbRequests.getSelectedItem()));
-        cbRequests = window.getDecorator().toolBars().addToolbarComboBox("Requests", llmRequestManager.getLlmRequests(), x->window.getAiInputOutputPanelCtrl().handleRequestChanged(x));
+    private void openRequestEditor(ActionEvent actionEvent) {
+        EdRequestCtrl edRequestCtrl = new EdRequestCtrl();
+        edRequestCtrl.onExportRequest(this::handleSetRequest);
     }
 
     private void decorateMenuBar() {
         decorator.menuBars().setCurrentMenu("Datei");
-        decorator.menuBars().addMenuItem("Abfrage neu starten",()->window.getAiInputOutputPanelCtrl().sendRequest(false), KeyEvent.VK_F5, 0);
-        decorator.menuBars().addMenuItem("Abfrage fortsetzen",()->window.getAiInputOutputPanelCtrl().sendRequest(true), KeyEvent.VK_F4,0);
+        decorator.menuBars().addMenuItem("Abfrage neu starten",()->aiInputOutputPanelCtrl.sendRequest(false), KeyEvent.VK_F5, 0);
+        decorator.menuBars().addMenuItem("Abfrage fortsetzen",()->aiInputOutputPanelCtrl.sendRequest(true), KeyEvent.VK_F4,0);
         JCheckBoxMenuItem chkBoxProtokoll = decorator.menuBars().addJCheckBoxMenuItem("Abfragen protokollieren", () -> {
         }, 0, 0);
-        decorator.menuBars().addMenuItem("Speichern",()->window.getAiInputOutputPanelCtrl().speichereRequest(), KeyEvent.VK_S,InputEvent.CTRL_DOWN_MASK);
+        decorator.menuBars().addMenuItem("Speichern",()->aiInputOutputPanelCtrl.speichereRequest(), KeyEvent.VK_S,InputEvent.CTRL_DOWN_MASK);
     }
 
     private void handleSetRequest(LlmRequest request) {
         LlmRequest.LastLlmMessageInfo info = request.getLastLlmMessageInfo();
 
+
+
         window.setInputPraefixText(info.system.replace("<system>",""));
         window.setInputText(info.user.replace("<user>",""));
         window.setOutputText(info.assistant.replace("<assistant>",""));
+
+        aiInputOutputPanelCtrl.setActRequest(request);
     }
 }

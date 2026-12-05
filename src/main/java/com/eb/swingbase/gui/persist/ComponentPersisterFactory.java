@@ -10,4 +10,13 @@ public class ComponentPersisterFactory {
         persister.setStringPersister(new IniFilePersister(iniFile));
         return persister;
     }
+
+
+    public static IComponentPersister createCryptedIniFilePersister(IniFile iniFile)
+    {
+        ComponentPersister persister = new ComponentPersister();
+        persister.setCryptStrings(true);
+        persister.setStringPersister(new IniFilePersister(iniFile));
+        return persister;
+    }
 }

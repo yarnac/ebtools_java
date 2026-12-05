@@ -24,7 +24,7 @@ public class JsonUtil {
                         .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                         .configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY,true)
                         .configure(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS, true)
-                        .registerSubtypes(JavaTimeModule.class)
+                        .addModule(new JavaTimeModule())  // <-- Korrekte Registrierung
                         .build();
         }
         return mapper;

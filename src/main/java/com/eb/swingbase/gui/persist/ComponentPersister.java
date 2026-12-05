@@ -1,8 +1,13 @@
 package com.eb.swingbase.gui.persist;
 
+import com.eb.base.GlobaleEinstellungen;
+import com.eb.base.Logger;
+import com.eb.base.crypt.algorithmes.Twofish_Crypter;
 import com.eb.base.extensions.JsonExtensions;
 import com.eb.base.extensions.StringExtensions;
 import com.eb.swingbase.gui.EbSplitPanel;
+import lombok.Getter;
+import lombok.Setter;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,6 +22,10 @@ class ComponentPersister implements IComponentPersister {
 
     private List<ComponentItem> components = new ArrayList<>();
 
+    @Getter
+    @Setter
+    private boolean cryptStrings;
+
 
     public void setStringPersister(IStringPersister persister) {
         this.persister = persister;
@@ -26,10 +35,16 @@ class ComponentPersister implements IComponentPersister {
         return persister;
     }
 
+    @SuppressWarnings("rawtypes")
     @Override
     public void persistComponentItems() {
         for (ComponentItem item : components) {
-            getStringPersister().setString(item.key, item.getString());
+            String str = item.getString();
+            if (item.isCrypted()) {
+                String pwd = GlobaleEinstellungen.getSimplePassword();
+                str = new Twofish_Crypter().encryptString(str, pwd);
+            }
+            getStringPersister().setString(item.key, str);
         }
         getStringPersister().commit();
     }
@@ -37,45 +52,69 @@ class ComponentPersister implements IComponentPersister {
     @Override
     public void loadAndSetComponentItems() {
         for (ComponentItem item : components) {
-            item.setString(getStringPersister().getString(item.getKey()));
-            getStringPersister().setString(item.key, item.getString());
+            String persistedString = getStringPersister().getString(item.getKey());
+            if (item.isCrypted() && !persistedString.isEmpty()) {
+                String pwd = GlobaleEinstellungen.getSimplePassword();
+                try {
+                    persistedString = new Twofish_Crypter().decryptString(persistedString, pwd);
+                }
+                catch (Exception e) {
+                }
+            }
+            item.getSetValue().accept(persistedString);
         }
     }
 
     @Override
     public void addComponentItem(Object newComponent, String key) {
+        addComponentItem(newComponent, key, false);
+    }
+
+    @Override
+    public void addComponentItemCrypted(Object newComponent, String key) {
+        addComponentItem(newComponent, key, true);
+    }
+
+    public void addComponentItem(Object newComponent, String key, boolean crypted) {
 
         Object component = (newComponent instanceof EbSplitPanel ebSplitPanel)
                 ? ebSplitPanel.getSplitPane()
                 : newComponent;
 
+        List<ComponentItem> newComponents = new ArrayList<>();
+
         if (component instanceof JTextPane jTextPane)
-            components.add(new ComponentItem<>(jTextPane, key, ()-> getJsonStringFromString(jTextPane.getText()), x->jTextPane.setText(getStringFromJsonString(x))));
+            newComponents.add(new ComponentItem<>(jTextPane, key, ()-> getJsonStringFromString(jTextPane.getText()), x->jTextPane.setText(getStringFromJsonString(x))));
 
         if (component instanceof JTextField jTextField)
-            components.add(new ComponentItem<>(jTextField, key, ()-> getJsonStringFromString(jTextField.getText()), x->jTextField.setText(getStringFromJsonString(x))));
+            newComponents.add(new ComponentItem<>(jTextField, key, ()-> getJsonStringFromString(jTextField.getText()), x->jTextField.setText(getStringFromJsonString(x))));
 
         else if (component instanceof JTextArea jTextArea)
-            components.add(new ComponentItem<>(jTextArea, key, ()-> getJsonStringFromString(jTextArea.getText()), x->jTextArea.setText(getStringFromJsonString(x))));
+            newComponents.add(new ComponentItem<>(jTextArea, key, ()-> getJsonStringFromString(jTextArea.getText()), x->jTextArea.setText(getStringFromJsonString(x))));
 
         else if (component instanceof JComboBox jComboBox)
-            components.add(new ComponentItem<>(jComboBox, key, () -> "" + jComboBox.getSelectedIndex(), x->jComboBox.setSelectedIndex(getInt(x))));
+            newComponents.add(new ComponentItem<>(jComboBox, key, () -> "" + jComboBox.getSelectedIndex(), x->jComboBox.setSelectedIndex(getInt(x))));
 
         else if (component instanceof JList jList)
-            components.add(new ComponentItem<>(jList,key, () -> "" + jList.getSelectedIndex(), x->jList.setSelectedIndex(getInt(x))));
+            newComponents.add(new ComponentItem<>(jList,key, () -> "" + jList.getSelectedIndex(), x->jList.setSelectedIndex(getInt(x))));
 
         else if (component instanceof JSplitPane jSplitPane)
         {
-            components.add(new ComponentItem<>(jSplitPane, key + "_Distance", () -> "" + max(jSplitPane.getDividerLocation(),50), x->jSplitPane.setDividerLocation(max(getInt(x), 50))));
-            components.add(new ComponentItem<>(jSplitPane, key + "_Orientation", () -> "" + jSplitPane.getOrientation(), x->jSplitPane.setOrientation(getInt(x))));
+            newComponents.add(new ComponentItem<>(jSplitPane, key + "_Distance", () -> "" + max(jSplitPane.getDividerLocation(),50), x->jSplitPane.setDividerLocation(getInt(x))));
+            newComponents.add(new ComponentItem<>(jSplitPane, key + "_Orientation", () -> "" + jSplitPane.getOrientation(), x->jSplitPane.setOrientation(getInt(x))));
         }
 
         else if (component instanceof JScrollPane jScrollPane)
         {
-            components.add(new ComponentItem<>(jScrollPane,key, () -> "" + getPointString(jScrollPane.getViewport().getViewPosition()), x->jScrollPane.getViewport().setViewPosition(getPoint(x))));
+            newComponents.add(new ComponentItem<>(jScrollPane,key, () -> "" + getPointString(jScrollPane.getViewport().getViewPosition()), x->jScrollPane.getViewport().setViewPosition(getPoint(x))));
             Point pos = jScrollPane.getViewport().getViewPosition();
             jScrollPane.getViewport().setViewPosition(new Point(pos.x, pos.y));
         }
+        for (ComponentItem item : newComponents) {
+            item.setCrypted(crypted);
+        }
+
+        components.addAll(newComponents);
     }
 
     private String getJsonStringFromString(String text) {
@@ -84,7 +123,9 @@ class ComponentPersister implements IComponentPersister {
     }
 
     private String getStringFromJsonString(String text) {
-        return JsonExtensions.jsonToString(text);
+
+        String res = JsonExtensions.jsonToString(text);
+        return res;
     }
 
     private Point getPoint(String x) {
