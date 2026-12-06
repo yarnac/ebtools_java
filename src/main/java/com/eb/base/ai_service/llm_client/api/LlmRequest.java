@@ -27,16 +27,18 @@ public class LlmRequest {
 
     @Override
     public String toString() {
-        if (StringExtensions.ebIsNilOrEmpty(contentMemo)) {
-            StringBuilder builder = new StringBuilder();
-            if (lastMessageTS != null) {
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
-                builder.append(lastMessageTS.format(formatter)).append("\t");
-            }
-            builder.append(getMessages().getFirst().getMessageString());
-            return builder.toString();
+        StringBuilder builder = new StringBuilder();
+        if (lastMessageTS != null) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+            builder.append(lastMessageTS.format(formatter)).append("\t");
         }
-        return contentMemo;
+
+        if (StringExtensions.ebIsNilOrEmpty(contentMemo)) {
+            builder.append(getMessages().getFirst().getMessageString());
+        }
+        else
+            builder.append(contentMemo);
+        return builder.toString();
     }
 
     public LlmRequest() {}
@@ -156,5 +158,35 @@ public class LlmRequest {
     public void updateLastMessageTS()
     {
         lastMessageTS = LocalDateTime.now();
+    }
+
+    /**
+     * Creates a deep copy of this LlmRequest object
+     * @return A new LlmRequest instance with identical content
+     */
+    public LlmRequest createCopy() {
+        LlmRequest copy = new LlmRequest();
+        copy.setModel(this.model);
+        copy.setLastMessageTS(this.lastMessageTS);
+
+        if (this.messages != null) {
+            copy.setMessages(new ArrayList<>());
+            for (LlmMessage message : this.messages) {
+                copy.getMessages().add(message);
+            }
+        }
+
+        if (this.parameters != null) {
+            copy.setParameters(new ArrayList<>());
+            for (Parameter parameter : this.parameters) {
+                copy.getParameters().add(parameter);
+            }
+        }
+
+        copy.setContentMemo(this.contentMemo);
+        copy.setLastResponse(this.lastResponse);
+        copy.setRequestId(this.requestId);
+
+        return copy;
     }
 }

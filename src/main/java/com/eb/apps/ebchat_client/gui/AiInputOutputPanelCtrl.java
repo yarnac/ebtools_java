@@ -59,7 +59,7 @@ public class AiInputOutputPanelCtrl {
     public AiInputOutputPanelCtrl(AiInputOutputPanel aiInputOutputPanel, AiPlaygroundWindow window) {
         this.aiInputOutputPanel = aiInputOutputPanel;
         this.window = window;
-        llmRequestManager = new LlmRequestManager();
+        llmRequestManager = LlmRequestManager.current();
         chatManager = AiChatManager.getCurrent();
         contextManager = chatManager.getContextManager();
 
@@ -327,7 +327,6 @@ public class AiInputOutputPanelCtrl {
                 String statusMessage = result.getShortDetails();
                 window.getStatusBarOutputLabel().setText(statusMessage);
                 SetResult(resultMessage);
-
 
             } catch (Exception e) {
                 HandleException(e);

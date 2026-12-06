@@ -14,7 +14,9 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import lombok.Getter;
 
+import javax.swing.*;
 import java.io.File;
 import java.util.*;
 
@@ -22,6 +24,9 @@ public class LlmRequestManager {
 
     private final List<LlmRequestStoreItem> llmRequestStoreItemList = new ArrayList<>();
     private final Map<Long, LlmRequestStoreItem> llmRequestStoreItemsMap = new HashMap<>();
+
+    @Getter
+    List<Runnable> updateActions = new ArrayList<>();
 
     private static LlmRequestManager currentLlmRequestManager;
 
@@ -38,7 +43,11 @@ public class LlmRequestManager {
     }
 
     public List<LlmRequest> getLlmRequests() {
-        return llmRequestStoreItemList.stream().map(x->x.getLlmRequest()).toList();
+        return llmRequestStoreItemList
+                .stream()
+                .map(x->x.getLlmRequest())
+                .sorted(Comparator.comparing(LlmRequest::getLastMessageTS).reversed())
+                .toList();
     }
 
     public LlmRequest getLlmRequest(Long id) {
@@ -76,6 +85,7 @@ public class LlmRequestManager {
         llmRequestStoreItem.setLlmRequest(request);
         storeRequestStoreItem(llmRequestStoreItem);
 
+
         llmRequestStoreItemList.add(llmRequestStoreItem);
         llmRequestStoreItemsMap.put(request.getRequestId(), llmRequestStoreItem);
     }
@@ -101,11 +111,23 @@ public class LlmRequestManager {
             jsonString = JsonUtil.getObjMapper().writeValueAsString(llmRequestStoreItem);
             FileUtil.ensureDirectory(GetRequestsOrdner());
             Crypt.saveEncryptedFile(storeFilePathName, GlobaleEinstellungen.getSimplePassword(), jsonString);
+
+            updateListeners();
             // Files.writeString(Paths.get(storeFilePathName), jsonString, StandardCharsets.UTF_8);
+
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private void updateListeners() {
+        for(Runnable runnable:updateActions)
+        {
+            runnable.run();
+        }
+
     }
 
 

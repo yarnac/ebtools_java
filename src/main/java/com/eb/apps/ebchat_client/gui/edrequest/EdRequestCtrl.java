@@ -25,20 +25,28 @@ public class EdRequestCtrl {
     private EdRequestWindow window;
     private Consumer<LlmRequest> externalLlmRequestConsumer;
 
+    private Runnable updateAction = this::requery;
 
     public EdRequestCtrl() {
 
+
+
         window = new EdRequestWindow();
+
 
         myIniFile = IniFileProvider.createIniFile("EdRequests.ini");
         GuiDecorator decorator = new GuiDecorator(window, myIniFile, "Einstellungen");
 
 
+
         decorator.toolBars().addContainer("tbRequests", window.getRequestsToolBar());
+        decorator.toolBars().addToolbarButton("Aktualisiere Request", ICF.RefreshPage, this::requery);
         decorator.toolBars().addToolbarButton("Export Request", ICF.ExportOverlay, this::exportLlmRequest);
         decorator.toolBars().addToolbarButton("Delete Request", ICF.DeleteRed, this::deleteRequestClicked);
+        decorator.toolBars().addToolbarButton("Speichern", ICF.Save, (e)->saveSelectedRequest());
 
         decorator.toolBars().addContainer("tbMessages", window.getMessagesToolBar());
+        decorator.toolBars().addToolbarButton("Export Request", ICF.ExportOverlay, this::exportLlmRequestUpToMessage);
         decorator.toolBars().addToolbarButton("Delete Message", ICF.DeleteRed, this::deleteMessageClicked);
 
         IComponentPersister persister = ComponentPersisterFactory.createIniFilePersister(myIniFile);
@@ -48,17 +56,53 @@ public class EdRequestCtrl {
 
         SwingUtilities.invokeLater(() -> {
             window.setVisible(true);
-
         });
 
-        manager = new LlmRequestManager();
-        window.setRequests(manager.getLlmRequests());
+        manager = LlmRequestManager.current();
+        manager.getUpdateActions().add(updateAction);
+        decorator.addCloseAction(()->manager.getUpdateActions().remove(updateAction));
+        requery();
 
         window.getEditPanel().getLstRequests().addListSelectionListener(x->handleSelectedRequest(x));
         window.getEditPanel().getLstMessages().addListSelectionListener(x->handleSelectedMessage(x));
 
         if (!manager.getLlmRequests().isEmpty())
             setSelectedRequest(manager.getLlmRequests().getFirst());
+    }
+
+    private void saveSelectedRequest() {
+        if (actRequest != null) {
+            actRequest.setContentMemo(window.getContentMemo());
+            manager.store(actRequest);
+            requery();
+        }
+    }
+
+    private void requery(ActionEvent actionEvent) {
+        requery();
+    }
+
+    private void requery() {
+        window.setRequests(manager.getLlmRequests());
+    }
+
+    private void exportLlmRequestUpToMessage(ActionEvent actionEvent) {
+        List<LlmMessage> actMessages = window.getEditPanel().getLstMessages().getSelectedValuesList();
+        if (actMessages.size() != 1)
+            return;
+        LlmMessage message = actMessages.get(0);
+        int index = actRequest.getMessages().indexOf(message);
+        LlmRequest request = actRequest.createCopy();
+        for (int i = index + 1; i < actRequest.getMessages().size(); i++) {
+            request.getMessages().remove(index + 1);
+        }
+
+        request.setRequestId(null);
+
+        if (externalLlmRequestConsumer != null && request != null) {
+            externalLlmRequestConsumer.accept(request);
+        }
+
     }
 
     private void exportLlmRequest(ActionEvent actionEvent) {
@@ -108,15 +152,18 @@ public class EdRequestCtrl {
 
 
     private void deleteMessageClicked(ActionEvent actionEvent) {
-        LlmMessage msg = window.getSelectedMessage();
-        if (msg!=null)
-        {
+        List<LlmMessage> actMessages = window.getEditPanel().getLstMessages().getSelectedValuesList();
+        if (actMessages.isEmpty()) {
+            return;
+        }
+        for (LlmMessage msg : actMessages) {
+
             actRequest.getMessages().remove(msg);
-            manager.store(actRequest);
-            DefaultListModel<LlmMessage> model = new DefaultListModel<LlmMessage>();
-            model.addAll(actRequest.getMessages());
             //editPanel.getLstMessages().setModel(model);
         }
+        window.setMessages(actRequest.getMessages());
+        manager.store(actRequest);
+
     }
 
     public static void main(String[] args) {
