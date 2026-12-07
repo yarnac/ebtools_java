@@ -45,9 +45,10 @@ public class LlmRequestManager {
     public List<LlmRequest> getLlmRequests() {
         return llmRequestStoreItemList
                 .stream()
-                .map(x->x.getLlmRequest())
-                .sorted(Comparator.comparing(LlmRequest::getLastMessageTS).reversed())
+                .map(x -> x.getLlmRequest())
+                .sorted(Comparator.comparing(LlmRequest::getLastMessageTS, Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
+
     }
 
     public LlmRequest getLlmRequest(Long id) {
