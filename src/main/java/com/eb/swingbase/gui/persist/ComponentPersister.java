@@ -1,8 +1,7 @@
 package com.eb.swingbase.gui.persist;
 
 import com.eb.base.GlobaleEinstellungen;
-import com.eb.base.Logger;
-import com.eb.base.crypt.algorithmes.Twofish_Crypter;
+import com.eb.base.crypt.algorithmes.deprecated.TwoFishToAesCrypter;
 import com.eb.base.extensions.JsonExtensions;
 import com.eb.base.extensions.StringExtensions;
 import com.eb.swingbase.gui.EbSplitPanel;
@@ -42,7 +41,7 @@ class ComponentPersister implements IComponentPersister {
             String str = item.getString();
             if (item.isCrypted()) {
                 String pwd = GlobaleEinstellungen.getSimplePassword();
-                str = new Twofish_Crypter().encryptString(str, pwd);
+                str = new TwoFishToAesCrypter().encryptString(str, pwd);
             }
             getStringPersister().setString(item.key, str);
         }
@@ -56,9 +55,10 @@ class ComponentPersister implements IComponentPersister {
             if (item.isCrypted() && !persistedString.isEmpty()) {
                 String pwd = GlobaleEinstellungen.getSimplePassword();
                 try {
-                    persistedString = new Twofish_Crypter().decryptString(persistedString, pwd);
+                    persistedString = new TwoFishToAesCrypter().decryptString(persistedString, pwd);
                 }
                 catch (Exception e) {
+                    e.toString();
                 }
             }
             item.getSetValue().accept(persistedString);

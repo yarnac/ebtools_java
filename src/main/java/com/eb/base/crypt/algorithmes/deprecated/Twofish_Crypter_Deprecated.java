@@ -1,20 +1,19 @@
-/*
- * Copyright parcIT GmbH
- * 
- * Dieser Source-Code steht unter dem alleinigen Urheberschutz der parcIT GmbH.
- * Die Nutzung und Weitergabe ist nur mit ausdr�cklicher Erlaubnis der parcIT GmbH gestattet.
- * 
- * Created by: eb
- */
-package com.eb.base.crypt.algorithmes;
+package com.eb.base.crypt.algorithmes.deprecated;
+
+import com.eb.base.Logger;
+import com.eb.base.crypt.algorithmes.AbstractCrypter;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 
-import com.eb.base.Logger;
 
-public class Twofish_Crypter
+
+/*
+ *  Wird noch für das alte Format und die Passwortgenerierung auch für das neue Format benötigt.
+ */
+@Deprecated
+public class Twofish_Crypter_Deprecated
 	extends AbstractCrypter {
 
 	private Object getTwofishKey(String str)
@@ -23,7 +22,7 @@ public class Twofish_Crypter
 
 		Object key = null;
 		try {
-			key = Twofish_Algorithm.makeKey(keyBytes);
+			key = Twofish_Algorithm_Deprecated.makeKey(keyBytes);
 		}
 		catch (InvalidKeyException e) {
 			key = null;
@@ -51,7 +50,7 @@ public class Twofish_Crypter
 
 			for (i = 0; i + 16 <= data.length; i += 16)
 			{
-				out.write(Twofish_Algorithm.blockEncrypt(data, i, key));
+				out.write(Twofish_Algorithm_Deprecated.blockEncrypt(data, i, key));
 			}
 			byte[] buffer = new byte[16];
 
@@ -59,7 +58,7 @@ public class Twofish_Crypter
 			{
 				buffer[j] = i < data.length ? data[i] : (i == data.length ? (byte) 13 : 0);
 			}
-			out.write(Twofish_Algorithm.blockEncrypt(buffer, 0, key));
+			out.write(Twofish_Algorithm_Deprecated.blockEncrypt(buffer, 0, key));
 
 			return out.toByteArray();
 		}
@@ -80,10 +79,10 @@ public class Twofish_Crypter
 
 			for (i = 0; i + 16 < data.length; i += 16)
 			{
-				out.write(Twofish_Algorithm.blockDecrypt(data, i, key));
+				out.write(Twofish_Algorithm_Deprecated.blockDecrypt(data, i, key));
 			}
 
-			byte[] outdata = Twofish_Algorithm.blockDecrypt(data, i, key);
+			byte[] outdata = Twofish_Algorithm_Deprecated.blockDecrypt(data, i, key);
 
 			int j;
 			//noinspection StatementWithEmptyBody

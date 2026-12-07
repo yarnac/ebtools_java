@@ -1,4 +1,4 @@
-package com.eb.base.crypt;
+package com.eb.base.crypt.algorithmes.deprecated;
 
 //DesCipher - the DES encryption method
 //
@@ -70,6 +70,7 @@ package com.eb.base.crypt;
 * <p>and modified again by Michael B. Allen
 */
 
+@Deprecated
 public class CryptDES   {
 
 

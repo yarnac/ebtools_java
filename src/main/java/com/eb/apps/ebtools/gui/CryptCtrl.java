@@ -1,6 +1,6 @@
 package com.eb.apps.ebtools.gui;
 
-import com.eb.base.crypt.algorithmes.Twofish_Crypter;
+import com.eb.base.crypt.algorithmes.deprecated.Twofish_Crypter;
 import com.eb.swingbase.gui.decorator.GuiDecorator;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.inifile.api.IniFileProvider;

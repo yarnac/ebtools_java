@@ -9,7 +9,7 @@
  * Copyright (c) 1997, 1998 Systemics Ltd on behalf of
  * the Cryptix Development Team. All rights reserved.
  */
-package com.eb.base.crypt.algorithmes;
+package com.eb.base.crypt.algorithmes.deprecated;
 
 import java.io.PrintWriter;
 import java.security.InvalidKeyException;
@@ -49,7 +49,12 @@ import com.eb.base.crypt.ICrypter;
  * @author Raif S. Naffah
  */
 @SuppressWarnings("unused")
-public final class Twofish_Algorithm // implicit no-argument constructor
+
+/*
+ *  Wird noch für das alte Format und die Passwortgenerierung auch für das neue Format benötigt.
+ */
+@Deprecated
+public final class Twofish_Algorithm_Deprecated // implicit no-argument constructor
  implements ICrypter
 {
 

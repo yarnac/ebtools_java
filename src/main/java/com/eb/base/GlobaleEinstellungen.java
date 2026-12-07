@@ -1,7 +1,9 @@
 package com.eb.base;
 
 import com.eb.base.ai_service.AiServiceConfig;
-import com.eb.base.crypt.algorithmes.Twofish_Crypter;
+import com.eb.base.crypt.algorithmes.AbstractCrypter;
+import com.eb.base.crypt.algorithmes.Aes256_Crypter;
+import com.eb.base.crypt.algorithmes.deprecated.Twofish_Crypter_Deprecated;
 import com.eb.base.extensions.FileExtensions;
 
 public class GlobaleEinstellungen {
@@ -17,7 +19,21 @@ public class GlobaleEinstellungen {
         {
             String pwd1 = AiServiceConfig.current().getData1();
             String pwd2 = AiServiceConfig.current().getData2();
-            Twofish_Crypter crypter = new Twofish_Crypter();
+            Twofish_Crypter_Deprecated crypter = new Twofish_Crypter_Deprecated();
+
+            simplePwd = crypter.encryptString(pwd2, pwd1+"1#2+3AiCh");
+        }
+
+        return simplePwd;
+    }
+
+    public static String getSimplePasswordNew()
+    {
+        if (simplePwd == null)
+        {
+            String pwd1 = AiServiceConfig.current().getData1();
+            String pwd2 = AiServiceConfig.current().getData2();
+            AbstractCrypter crypter = new Aes256_Crypter();
 
             simplePwd = crypter.encryptString(pwd2, pwd1+"1#2+3AiCh");
         }
@@ -30,7 +46,7 @@ public class GlobaleEinstellungen {
 
         String pwd1 = AiServiceConfig.current().getData1();
         String pwd2 = AiServiceConfig.current().getData2();
-        Twofish_Crypter crypter = new Twofish_Crypter();
+        Twofish_Crypter_Deprecated crypter = new Twofish_Crypter_Deprecated();
 
         return crypter.encryptString(pwd1, pwd2+"*231*3?2#");
     }

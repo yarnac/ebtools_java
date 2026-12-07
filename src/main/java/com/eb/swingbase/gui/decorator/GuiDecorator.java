@@ -1,5 +1,7 @@
 package com.eb.swingbase.gui.decorator;
 
+import com.eb.swingbase.gui.EbGridBagUtil;
+import com.eb.swingbase.gui.EbSwingUtils;
 import com.eb.swingbase.gui.IC;
 import com.eb.base.inifile.api.IniFile;
 import com.eb.base.io.FileUtil;
@@ -49,6 +51,13 @@ public class GuiDecorator {
 		toolBars = new GuiDecoratorToolBars(frame);
 		menuBars = new GuiDecoratorMenuBars(frame);
 
+		new ToFrontUtil().ensureFrameIsActive(frame);
+
+		EbSwingUtils.invokeLader(3400, ()-> {
+			frame.setAlwaysOnTop(false);
+		});
+
+
 		GuiPersister.registerAndLoadStatus(frame, newIniFile,einstellungen);
 		WindowAdapter adapter = new WindowAdapter() {
 			@Override
@@ -83,6 +92,8 @@ public class GuiDecorator {
 
 		this.frame.addWindowListener(adapter);
 	}
+
+
 
 	public void addCloseAction(Runnable action) {
 		closeActions.add(action);

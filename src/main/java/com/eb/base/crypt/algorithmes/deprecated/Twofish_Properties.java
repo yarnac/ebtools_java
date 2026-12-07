@@ -9,7 +9,7 @@
  * Copyright (c) 1997, 1998 Systemics Ltd on behalf of
  * the Cryptix Development Team. All rights reserved.
  */
-package com.eb.base.crypt.algorithmes;
+package com.eb.base.crypt.algorithmes.deprecated;
 
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -36,6 +36,7 @@ import java.util.Properties;
  * @author Jill Baker
  * @author Raif S. Naffah
  */
+@Deprecated
 public class Twofish_Properties // implicit no-argument constructor
 {
 

@@ -11,7 +11,7 @@ package com.eb.base.crypt;
 import java.io.IOException;
 
 import com.eb.base.Logger;
-import com.eb.base.crypt.algorithmes.Twofish_Crypter;
+import com.eb.base.crypt.algorithmes.deprecated.Twofish_Crypter;
 
 
 public class Crypt {

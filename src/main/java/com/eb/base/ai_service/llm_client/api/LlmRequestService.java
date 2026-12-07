@@ -15,9 +15,7 @@ public class LlmRequestService {
             LlmResponse response = client.sendRequest(llmRequest);
             llmRequest.addResponse(response);
             return response;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (InterruptedException e) {
+        } catch (IOException | InterruptedException e) {
             throw new RuntimeException(e);
         }
     }

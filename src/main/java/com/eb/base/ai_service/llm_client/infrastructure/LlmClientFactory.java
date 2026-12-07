@@ -6,7 +6,7 @@ import com.eb.base.ai_service.llm_client.api.LlmRequest;
 import com.eb.base.ai_service.llm_client.infrastructure.anthropic.AnthropicClient;
 import com.eb.base.ai_service.llm_client.infrastructure.ollama.OllamaClient;
 import com.eb.base.ai_service.llm_client.infrastructure.openai.OpenAiClient;
-import com.eb.base.crypt.algorithmes.Twofish_Crypter;
+import com.eb.base.crypt.algorithmes.deprecated.Twofish_Crypter;
 
 import java.io.IOException;
 import java.net.http.HttpClient;
@@ -27,6 +27,9 @@ public class LlmClientFactory {
             List<String> lines = Files.readAllLines(Path.of((fileName)));
             String decrypted0 = new Twofish_Crypter().decryptString(lines.get(0), pwd);
             String decrypted1 = new Twofish_Crypter().decryptString(lines.get(1), pwd);
+            String encrypted0 = new Twofish_Crypter().encryptString(decrypted0, pwd);
+            String encrypted1 = new Twofish_Crypter().encryptString(decrypted1, pwd);
+
             openAiKey = decrypted0.substring(decrypted0.indexOf("=")+1);
             anthropicKey = decrypted1.substring(decrypted1.indexOf("=")+1);
         } catch (IOException e) {

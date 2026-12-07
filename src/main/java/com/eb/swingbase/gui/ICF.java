@@ -3842,8 +3842,6 @@ public enum ICF
 	public Image getImage(int size) {
 		String fn = name();
 
-
-
 		//if (cachedImage ==null)
 			cachedImage = Toolkit.getDefaultToolkit().getImage(ICF.class.getResource("/gr24b/" + fn + ".gif"));
 
