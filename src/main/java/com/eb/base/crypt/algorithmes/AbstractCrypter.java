@@ -14,6 +14,13 @@ import java.util.Base64;
 public abstract class AbstractCrypter
 {
 
+	protected boolean lastDecryptionUsedFallback = false;
+
+	public boolean getLastDecryptionUsedFallback()
+	{
+		return lastDecryptionUsedFallback;
+	}
+
 	abstract public byte[] encryptBytes(byte[] newBytes, String newKeys);
 
 	abstract public byte[] decrypt_bytes(byte[] newResult, String newKeys);
@@ -22,7 +29,12 @@ public abstract class AbstractCrypter
 		byte[] data = loadFile(fileName);
 		if (data==null)
 			return null;
+		lastDecryptionUsedFallback = false;
 		byte[] decrypted = decrypt_bytes(data, password);
+		if (lastDecryptionUsedFallback) {
+			byte[] newEncryptedBytes = encryptBytes(decrypted, password);
+			saveFile(fileName, newEncryptedBytes);
+		}
 		return new String(decrypted);
 	}
 	

@@ -18,6 +18,9 @@ import lombok.Getter;
 
 import javax.swing.*;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class LlmRequestManager {
@@ -139,9 +142,29 @@ public class LlmRequestManager {
     private void loadRequests() {
         llmRequestStoreItemList.clear();
         llmRequestStoreItemsMap.clear();
+        String[] fileNamesOld = FileExtensions.ebGetFiles(GetRequestsOrdner(), "Request_*.json");
+        if (fileNamesOld.length>0)
+        {
+            for (String fileName : fileNamesOld) {
+                String newFileName = fileName.replace(".json", ".dat");
+                String contents = FileExtensions.ebFileContentsWindows(fileName);
+                Crypt.saveEncryptedFile(newFileName, GlobaleEinstellungen.getSimplePassword(), contents);
+                try {
+                    String newContents = Crypt.loadEncryptedFile(newFileName, GlobaleEinstellungen.getSimplePassword());
+                    if (contents.equals(newContents)) {
+                        new File(fileName).delete();
+                    }
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
+            }
+        }
+
         String[] fileNames = FileExtensions.ebGetFiles(GetRequestsOrdner(), "Request_*.dat");
         llmRequestStoreItemList.addAll(Arrays.stream(fileNames)
                 .map(x->readItem(x) )
+                .filter(Objects::nonNull)
                 .toList());
         for(LlmRequestStoreItem llmRequestStoreItem : llmRequestStoreItemList)
         {
@@ -152,6 +175,10 @@ public class LlmRequestManager {
     private static LlmRequestStoreItem readItem(String filePath) {
         try {
             String json = Crypt.loadEncryptedFile(filePath, GlobaleEinstellungen.getSimplePassword());
+            if (json.isEmpty()) {
+                return null;
+            }
+
             // In C#: AiChatSerializer.DeserializeAiChatMessages(json)
             // Here we assume direct mapping to AiChatMessage list.
 

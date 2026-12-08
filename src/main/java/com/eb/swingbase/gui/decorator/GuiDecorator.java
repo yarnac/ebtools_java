@@ -66,30 +66,6 @@ public class GuiDecorator {
 			}
         };
 
-		try {
-			Class<?> applicationClass = Class.forName("com.apple.eawt.Application");
-			Object application = applicationClass.getMethod("getApplication").invoke(null);
-
-			Class<?> quitHandlerClass = Class.forName("com.apple.eawt.QuitHandler");
-			Object quitHandler = java.lang.reflect.Proxy.newProxyInstance(
-					quitHandlerClass.getClassLoader(),
-					new Class[]{quitHandlerClass},
-					(proxy, method, args) -> {
-						if ("handleQuit".equals(method.getName())) {
-							executeCloseActions(closeActions);
-							System.exit(0);
-						}
-						return null;
-					}
-			);
-
-			applicationClass.getMethod("setQuitHandler", quitHandlerClass).invoke(application, quitHandler);
-
-		} catch (Exception e) {
-			// Fallback für Nicht-macOS-Systeme
-			System.out.println("Kein macOS QuitHandler verfügbar: " + e.getMessage());
-		}
-
 		this.frame.addWindowListener(adapter);
 	}
 

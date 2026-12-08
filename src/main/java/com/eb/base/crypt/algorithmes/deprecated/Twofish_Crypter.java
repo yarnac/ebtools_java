@@ -23,6 +23,10 @@ public class Twofish_Crypter
 
 	public byte[] decrypt_bytes(byte[] data, String keys)
 	{
-		return new TwoFishToAesCrypter().decrypt_bytes(data, keys);
+
+		TwoFishToAesCrypter twoFishToAesCrypter = new TwoFishToAesCrypter();
+		byte[] result = twoFishToAesCrypter.decrypt_bytes(data, keys);
+		lastDecryptionUsedFallback = twoFishToAesCrypter.getLastDecryptionUsedFallback();
+		return result;
 	}
 }

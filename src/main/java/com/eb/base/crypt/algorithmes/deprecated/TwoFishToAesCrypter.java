@@ -66,6 +66,7 @@ public class TwoFishToAesCrypter extends AbstractCrypter {
     }
 
     private byte[] decryptWithOldTwoFish(byte[] newResult, String newKeys) {
+        lastDecryptionUsedFallback = true;
         System.out.println("Fallback AES256 nach Twofish");
         return twofishCrypter.decrypt_bytes(newResult, newKeys);
     }
