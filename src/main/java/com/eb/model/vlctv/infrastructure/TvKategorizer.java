@@ -21,6 +21,7 @@ public class TvKategorizer {
                 String[] split = line.split("=");
                 List<String> args = Arrays.stream(split[1].split(";")).toList();
                 k.getItemToKategorien().put(split[0], args);
+                k.getItems().add(split[0]);
                 kategorienSet.addAll(args);
             }
 
@@ -29,6 +30,7 @@ public class TvKategorizer {
                     .stream()
                     .sorted((o1,o2)->String.CASE_INSENSITIVE_ORDER.compare(o1,o2))
                     .toList());
+            k.getKategorien().add("o. Kategorie");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

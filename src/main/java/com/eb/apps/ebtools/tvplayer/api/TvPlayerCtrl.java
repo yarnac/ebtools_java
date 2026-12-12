@@ -39,7 +39,7 @@ public class TvPlayerCtrl {
         GuiDecorator decorator = new GuiDecorator(tvPanel);
         decorate(decorator);
 
-        view.getCbKategorien().addListSelectionListener(e -> kategorieChanged());
+        view.getLstKategorien().addListSelectionListener(e -> kategorieChanged());
 
         reload();
     }
@@ -54,12 +54,29 @@ public class TvPlayerCtrl {
         decorator.toolBars().addToolbarButton("Reload", IC.REFRESHPAGE, x->reload());
         decorator.toolBars().addToolbarButton("Export", IC.SAVE_ADD, x->copyScript());
         decorator.toolBars().addToolbarButton("Toggle Show All", IC.FILTER, x->toggleShowAll());
+        decorator.toolBars().addToolbarButton("Clean Kategorien", IC.DELETE_RED, x->cleanKategorien());
+
         decorator.addMouseDoubleClickAction(view.getLstTvItems(), this::showSelectedItem);
 
         decorator.toolBars().addContainer("SenderListe", getView().getToolBarRight());
         decorator.toolBars().setCurrentContainer("SenderListe");
 
         decorator.toolBars().addToolbarButton("Play", IC.PLAY, x->showSelectedItem());
+    }
+
+    private void cleanKategorien(){
+        List<String> tvItems = getTvM3UItems().stream().map(TvItem::getName).toList();
+
+        ArrayList<String> items = getKategorisierung()
+                .getItems()
+                .stream()
+                .filter(x->!tvItems.contains(x))
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        System.out.println( items.size() + " Items, die nicht mehr benutzt werden.");
+        for(String k:items){
+            System.out.println( k );
+        }
     }
 
     private void showSelectedItem() {onShowFile(view.getSelectedTvItem()); }
@@ -70,7 +87,7 @@ public class TvPlayerCtrl {
     private void kategorieChanged() {
         if (ignoreChangeKategorien) {return;}
 
-        String cat = view.getCbKategorien().getSelectedValue();
+        String cat = view.getLstKategorien().getSelectedValue();
         if (cat!=null)
         {
             myIniFile.setSectionValue("Einstellungen", "LastCategory", cat);
@@ -88,16 +105,16 @@ public class TvPlayerCtrl {
 
     private void transferKategorien()
     {
-        String oldValue = view.getCbKategorien().getSelectedValue();
+        String oldValue = view.getLstKategorien().getSelectedValue();
         ignoreChangeKategorien = true;
         view.setVisibleKategorien(kategorisierung.getKategorien().stream().filter(this::isAllowedKategorie).toList());
         ignoreChangeKategorien = false;
-        view.getCbKategorien().setSelectedValue(oldValue,true);
+        view.getLstKategorien().setSelectedValue(oldValue,true);
     }
 
     private void transfer() {
         String cat = myIniFile.getSectionValue("Einstellungen", "LastCategory", null);
-        view.getCbKategorien().setSelectedValue(cat, true);
+        view.getLstKategorien().setSelectedValue(cat, true);
         view.setVisibleTvItems(getTvM3UItems().stream().filter(this::isAllowedItem).collect(Collectors.toList()));
     }
 
@@ -108,8 +125,13 @@ public class TvPlayerCtrl {
     }
 
     private boolean isAllowedItem(TvItem x) {
-        String kategorie = view.getCbKategorien().getSelectedValue();
+        String kategorie = view.getLstKategorien().getSelectedValue();
         if (kategorie == null) return true;
+
+        if (kategorie.equals("o. Kategorie"))
+                {
+                    return !getKategorisierung().getItemToKategorien().containsKey(x.getName());
+                }
 
         List<String> kategorien = Optional.ofNullable(getKategorisierung())
                 .map(TvKategorisierung::getItemToKategorien)

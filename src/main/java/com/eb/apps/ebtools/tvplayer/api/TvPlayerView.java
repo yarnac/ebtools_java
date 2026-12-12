@@ -11,8 +11,8 @@ import java.util.List;
 @Getter
 public class TvPlayerView {
 
-    private JList<String> cbKategorien;
-    private DefaultListModel<String> cbKategorienModel;
+    private JList<String> lstKategorien;
+    private DefaultListModel<String> lstKategorienModel;
     private JList<TvItem> lstTvItems;
     private DefaultListModel<TvItem> lstTvItemsModel;
     private EbSplitPanel ebSplitPanel;
@@ -23,10 +23,10 @@ public class TvPlayerView {
 
         tvPanel.setLayout(new BorderLayout());
 
-        cbKategorien = new JList<>();
-        cbKategorienModel = new DefaultListModel<>();
-        cbKategorien.setModel(cbKategorienModel);
-        JScrollPane scrollPaneLeft = new JScrollPane(cbKategorien);
+        lstKategorien = new JList<>();
+        lstKategorienModel = new DefaultListModel<>();
+        lstKategorien.setModel(lstKategorienModel);
+        JScrollPane scrollPaneLeft = new JScrollPane(lstKategorien);
 
         lstTvItems = new JList<>();
         lstTvItemsModel = new DefaultListModel<TvItem>();
@@ -52,7 +52,7 @@ public class TvPlayerView {
     }
 
     public void setVisibleKategorien(List<String> collect) {
-        cbKategorienModel.clear();
-        cbKategorienModel.addAll(collect);
+        lstKategorienModel.clear();
+        lstKategorienModel.addAll(collect);
     }
 }

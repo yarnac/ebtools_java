@@ -10,6 +10,7 @@ import java.util.Map;
 @Getter
 public class TvKategorisierung {
 
-    private List<String> kategorien = new ArrayList<String>();
+    private List<String> kategorien = new ArrayList<>();
+    private List<String> items = new ArrayList<>();
     private Map<String, List<String>> itemToKategorien = new HashMap<>();
 }
